@@ -13,20 +13,18 @@
    * useradd -r -g mysql mysql
    
 # 数据文件目录
-   mkdir /data/mysql/data
+   * mkdir /data/mysql/data
+   * chown -R mysql:mysql /data/mysql
+   * chmod -R 755 /data/mysql
    
-   chown -R mysql:mysql /data/mysql
-   chmod -R 755 /data/mysql
-   
-3、解压 mysql-5.7.11.tar.gz
-   tar zxvf  mysql-5.7.11.tar.gz
-   cd mysql-5.7.11   
-   
-   cmake ./
-   make 
-   make install
+# 解压 mysql-5.7.11.tar.gz
+   * tar zxvf  mysql-5.7.11.tar.gz
+   * cd mysql-5.7.11   
+   * cmake ./
+   * make 
+   * make install
 
-4、修改 my.cnf 
+#  修改 my.cnf 
    
       
 4、初始化:
