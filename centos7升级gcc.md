@@ -1,4 +1,17 @@
-````　　默认情况下，CentOS 7.2预装的gcc版本是4.8.x，通过执行命令 gcc -v 可以看到，一般情况下这个版本的编译器已经满足需要了，但是某些特殊的时候为了支持C++更高的特性，需要对gcc编译器的版本进行升级，比如安装最新的Mariadb 10的时候，就需要使用高版本的gcc，具体升级过程如下：
+````　　
+1、下载: 
+2、安装：
+   a) tar zxvf 
+   b) ./contrib/download_prerequisites
+   c) ./configure --prefix=/usr --enable-checking=release --enable-languages=c,c++ --disable-multilib
+   d) make -j9
+   e) make install
+3、验证
+   gcc -v
+
+
+
+默认情况下，CentOS 7.2预装的gcc版本是4.8.x，通过执行命令 gcc -v 可以看到，一般情况下这个版本的编译器已经满足需要了，但是某些特殊的时候为了支持C++更高的特性，需要对gcc编译器的版本进行升级，比如安装最新的Mariadb 10的时候，就需要使用高版本的gcc，具体升级过程如下：
 
 　　首先去官网下载gcc的高版本安装包，镜像列表是：https://gcc.gnu.org/mirrors.html 进入后选择其中的镜像站，下载gcc即可，我这里要从4.8升级到4.9，所以这里下载的版本是4.9.3 下载地址是：http://fr.mirror.babylon.network/gcc/releases/gcc-4.9.3/ 下载其中的包为：gcc-4.9.3.tar.bz2
 
