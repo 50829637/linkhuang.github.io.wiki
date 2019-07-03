@@ -1,5 +1,5 @@
 ````　　
-1、下载: 
+1、下载: yum install gcc; yum install gcc-c++; yum install glibc-static; 
 2、安装：
    a) tar zxvf 
    b) ./contrib/download_prerequisites
