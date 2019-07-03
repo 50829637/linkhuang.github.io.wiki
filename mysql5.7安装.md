@@ -24,28 +24,27 @@
    * make 
    * make install
 
-#  修改 my.cnf 
+# 修改 my.cnf 
    
       
-4、初始化:
-   /usr/local/mysql/bin/mysqld --initialize --user=mysql --datadir=/data/mysql/data --basedir=/usr/local/mysql
+# 初始化:
+   * /usr/local/mysql/bin/mysqld --initialize --user=mysql --datadir=/data/mysql/data --basedir=/usr/local/mysql
+   * 然后搜索： grep generated /data/mysql/data/mysql-error.log 找到密码
+
+   * 登录时报:"密码过期" 解决办法:
+   * killall -9 mysqld_safe
+   * killall -9 mysqld
    
-   然后搜索： grep generated /data/mysql/data/mysql-error.log 找到密码
+   * vi /etc/my.cnf　　    
+   * [mysqld]　　    
+   * skip-grant-tables=1
    
-   登录时报:"密码过期" 解决办法:
-   killall -9 mysqld_safe
-   killall -9 mysqld
-   
-   vi /etc/my.cnf　　    
-   [mysqld]　　    
-   skip-grant-tables=1
-   
-   重新启动: /usr/local/mysql/bin/mysqld_safe --skip-grant-tables &
-   修改密码,客户端登录: 
-      mysql -uroot -h127.0.0.1 
-      use mysql;
-      update user set authentication_string = password('123456'), password_expired = 'N', password_last_changed = now() where user = 'root';
+   * 重新启动: /usr/local/mysql/bin/mysqld_safe --skip-grant-tables &
+   * 修改密码,客户端登录: 
+   *  mysql -uroot -h127.0.0.1 
+   *  use mysql;
+   *  update user set authentication_string = password('123456'), password_expired = 'N', password_last_changed = now() where user = 'root';
       
-   vi /etc/my.cnf
-   将 "skip-grant-tables=1"  删除，重启mysql.
+   * vi /etc/my.cnf
+   * 将 "skip-grant-tables=1"  删除，重启mysql.
    
