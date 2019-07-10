@@ -51,3 +51,12 @@
 ## 安装Kafka 
 *  下载 https://mirrors.tuna.tsinghua.edu.cn/apache/kafka/2.3.0/kafka_2.12-2.3.0.tgz
 *   tar zxvf kafka_2.12-2.3.0.tgz
+## 修改二个启动脚本
+*  vi bin/kafka-server-start.sh  -->
+*  修改为: export KAFKA_HEAP_OPTS="-Xmx8G -Xms12G"
+*  vi bin/kafka-run-class.sh 
+*  在文件最前面加入:
+*  JAVA_HOME=/xxx/jdk
+*  JMX_PORT=9988
+*  JMX_REMOTE_PORT=$JMX_PORT
+*  查看 export KAFKA_JVM_PERFORMANCE_OPTS="-server -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+DisableExplicitGC -Djava.awt.headless=true"
