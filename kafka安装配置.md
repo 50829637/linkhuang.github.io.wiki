@@ -48,3 +48,6 @@
 ##  启动zookeeper
 *   注意在云服务器上，需要开通内网2181、2888、3888 tcp端口
 *   cd /xxx/zookeeper/bin; ./zkServer.sh start
+## 安装Kafka 
+*  下载 https://mirrors.tuna.tsinghua.edu.cn/apache/kafka/2.3.0/kafka_2.12-2.3.0.tgz
+*   tar zxvf kafka_2.12-2.3.0.tgz
