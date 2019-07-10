@@ -61,7 +61,7 @@
 *  JMX_REMOTE_PORT=$JMX_PORT
 *  找到: JMX port to use
 *  替换为：
-*  # JMX port to use 
+*  JMX port to use 
 *  if [ "x$ISKAFKASERVER" = "xtrue" ]; then 
 *    JMX_REMOTE_PORT=$JMX_PORT 
 *  else 
