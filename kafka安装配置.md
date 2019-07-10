@@ -25,3 +25,25 @@
 *  PATH=$JAVA_HOME/bin:$PATH
 *  export JAVA_HOME CLASSPATH PATH
 *  ulimit -n 100000
+*  使环境生效: source /etc/profile 或重新登录
+## 安装zookeeper
+*  下载 https://mirrors.tuna.tsinghua.edu.cn/apache/zookeeper/zookeeper-3.5.5/apache-zookeeper-3.5.5-bin.tar.gz
+*   tar zxvf apache-zookeeper-3.5.5-bin.tar.gz
+*   ln -s /xxx/apache-zookeeper-3.5.5-bin /xxx/zookeeper
+*   mkdir /xxx/zookeeper/data; mkdir /xxx/zookeeper/datalog
+*   vi /xxx/zookeeper/conf/zoo.cfg 内容如下:
+*   tickTime=2000   
+*   initLimit=5
+*   syncLimit=2
+*   dataDir=/xxx/zookeeper/data
+*   dataLogDir=/xxx/zookeeper/dataLog
+*   clientPortAddress=xxx.xxx.xxx.xxx
+*   clientPort=2181
+*   autopurge.snapRetainCount=20
+*   autopurge.purgeInterval=24
+*   server.1=xxx.xxx.xxx.xxx:2888:3888
+*   server.2=yyy.yyy.yyy.yyy:2888:3888
+*   server.3=zzz.zzz.zzz.zzz:2888:3888
+*   在 /xxx/data 目录下，新建 myid 文件，内容为对应 server.1/server.2/server.3 中相应的数字，不同IP对应不同数字
+##  启动zookeeper，注意在云服务器上，需要开通内网2181、2888、3888 tcp端口
+*   cd /xxx/zookeeper/bin; ./zkServer.sh start
