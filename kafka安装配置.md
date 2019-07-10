@@ -60,3 +60,6 @@
 *  JMX_PORT=9988
 *  JMX_REMOTE_PORT=$JMX_PORT
 *  查看 export KAFKA_JVM_PERFORMANCE_OPTS="-server -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+DisableExplicitGC -Djava.awt.headless=true"
+
+## 启动kafka
+*  ./bin/kafka-server-start.sh -daemon ./config/server.properties &
