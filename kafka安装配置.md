@@ -82,7 +82,9 @@
 *   ln -s /xxx/kafka-manager-2.0.0.2 /xxx/kafka-manager
 *   cd /xxx/kafka-manager; vi ./conf/application.conf
 *   修改以下内容:
-*    kafka-manager.zkhosts="172.21.0.6:2181,172.21.0.11:2181,172.21.0.12:2181"
+*    kafka-manager.zkhosts="xxx.xxx.xxx.xxx:2181,yyy.yyy.yyy.yyy:2181,zzz.zzz.zzz.zzz:2181"
 *    basicAuthentication.enabled=true
 *    basicAuthentication.username="xx_admin_admin"
 *    basicAuthentication.password="xxxxxxxx"
+## 启动 kafka-manager
+*   /xxx/kafka-manager/bin/kafka-manager -Dconfig.file=/xxx/kafka-manager/conf/application.conf -Dhttp.port=8080 &
