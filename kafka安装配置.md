@@ -53,7 +53,7 @@
 *   tar zxvf kafka_2.12-2.3.0.tgz
 ## 修改二个启动脚本
 *  vi bin/kafka-server-start.sh  -->
-*  修改为: export KAFKA_HEAP_OPTS="-Xmx8G -Xms12G"
+*  修改为: export KAFKA_HEAP_OPTS="-Xmx12G -Xms8G"
 *  vi bin/kafka-run-class.sh 
 *  在文件最前面加入:
 *  JAVA_HOME=/xxx/jdk
