@@ -59,6 +59,17 @@
 *  JAVA_HOME=/xxx/jdk
 *  JMX_PORT=9988
 *  JMX_REMOTE_PORT=$JMX_PORT
+*  找到: JMX port to use
+*  替换为：
+*  # JMX port to use 
+*  if [ "x$ISKAFKASERVER" = "xtrue" ]; then 
+*    JMX_REMOTE_PORT=$JMX_PORT 
+*  else 
+*    JMX_REMOTE_PORT=$CLIENT_JMX_PORT 
+*  fi
+*  if [ $JMX_REMOTE_PORT ]; then 
+*    KAFKA_JMX_OPTS="$KAFKA_JMX_OPTS -Dcom.sun.management.jmxremote.port=$JMX_REMOTE_PORT" 
+*  fi
 *  查看 export KAFKA_JVM_PERFORMANCE_OPTS="-server -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+DisableExplicitGC -Djava.awt.headless=true"
 
 ## 启动kafka
