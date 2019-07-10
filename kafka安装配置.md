@@ -1,4 +1,3 @@
-````
 # 0、系统优化
 * 内存: /etc/sysctl.conf
 ** vm.swappiness=1
