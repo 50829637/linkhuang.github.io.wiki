@@ -45,5 +45,6 @@
 *   server.2=yyy.yyy.yyy.yyy:2888:3888
 *   server.3=zzz.zzz.zzz.zzz:2888:3888
 *   在 /xxx/data 目录下，新建 myid 文件，内容为对应 server.1/server.2/server.3 中相应的数字，不同IP对应不同数字
-##  启动zookeeper，注意在云服务器上，需要开通内网2181、2888、3888 tcp端口
+##  启动zookeeper
+*   注意在云服务器上，需要开通内网2181、2888、3888 tcp端口
 *   cd /xxx/zookeeper/bin; ./zkServer.sh start
