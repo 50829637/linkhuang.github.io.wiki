@@ -20,8 +20,8 @@
 *  tar  zxvf jdk-12.0.1_linux-x64_bin.tar.gz
 *  ln -s /xxx/jdk1.8.0_65 /xxx/jdk
 *  修改用户环境 vi /etc/profile
-*  	JAVA_HOME=/data/gongyi/monitor/jdk
-	CLASSPATH=$CLASSPATH:$JAVA_HOME/lib/tools.jar:$JAVA_HOME/lib/dt.jar:.
-	PATH=$JAVA_HOME/bin:$PATH
-	export JAVA_HOME CLASSPATH PATH
-	ulimit -n 65535
+*  JAVA_HOME=/xxx/jdk
+*  CLASSPATH=$CLASSPATH:$JAVA_HOME/lib/tools.jar:$JAVA_HOME/lib/dt.jar:.
+*  PATH=$JAVA_HOME/bin:$PATH
+*  export JAVA_HOME CLASSPATH PATH
+*  ulimit -n 100000
