@@ -75,3 +75,14 @@
 
 ## 启动kafka
 *  ./bin/kafka-server-start.sh -daemon ./config/server.properties &
+
+## 安装管理工具 kafka-manager-1.3.3.7-bin.zip
+*  下载地址: https://codeload.github.com/yahoo/kafka-manager/zip/2.0.0.2
+*   unzip kafka-manager-2.0.0.2.zip
+*   ln -s /xxx/kafka-manager-2.0.0.2 /xxx/kafka-manager
+*   cd /xxx/kafka-manager; vi ./conf/application.conf
+*   修改以下内容:
+*    kafka-manager.zkhosts="172.21.0.6:2181,172.21.0.11:2181,172.21.0.12:2181"
+*    basicAuthentication.enabled=true
+*    basicAuthentication.username="xx_admin_admin"
+*    basicAuthentication.password="xxxxxxxx"
