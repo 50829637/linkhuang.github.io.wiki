@@ -14,8 +14,8 @@
 *  net.core.wmem_max = 2097152
 *  net.core.rmem_max = 2097152
 *  修改文件句柄数: vi /etc/security/limits.conf
-*  soft nofile 200000
-*  hard nofile 200000
+*  *soft nofile 200000
+*  *hard nofile 200000
 
 修改以后保存，注销当前用户，重新登录，执行ulimit -a ,ok ,参数生效了：
 ## 放大系统栈空间
