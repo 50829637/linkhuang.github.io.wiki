@@ -8,7 +8,7 @@
 *  vi /etc/fstab 添加 noatime
 *  mount -o remount
 *  mount
-## 网络
+## 网络 vi /etc/sysctl.conf
 *  net.core.rmem_default = 256960
 *  net.core.rmem_max = 513920
 *  net.core.wmem_default = 256960
