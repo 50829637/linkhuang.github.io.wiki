@@ -19,7 +19,7 @@
 
 修改以后保存，注销当前用户，重新登录，执行ulimit -a ,ok ,参数生效了：
 ## 放大系统栈空间
-*  vi /etc/security/limits.conf --> soft stack 32768
+*  vi /etc/security/limits.conf --> `* soft stack 32768`
 *  sysctl -p
 ## 安装jdk
 *  下载 https://download.oracle.com/otn-pub/java/jdk/12.0.1+12/jdk-12.0.1_linux-x64_bin.tar.gz[链接不一定有效]
