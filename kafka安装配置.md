@@ -118,9 +118,9 @@
 ## 命令行下部分管理指令
 * 1、bin/kafka-topics.sh --describe --topic test --zookeeper 127.0.0.1:2181/kafka
 * 2、bin/kafka-topics.sh --create --replication-factor 2 --partitions 10 --topic test --zookeeper 127.0.0.1:2181/kafka
-3、bin/kafka-topics.sh –alter –partitions 20 –topic test --zookeeper 127.0.0.1:2181/kafka
-4、bin/kafka-topics.sh --delete --topic ancdt-msg-push --zookeeper 127.0.0.1:2181/kafka
-5、bin/kafka-topics.sh --list --zookeeper 127.0.0.1:2181/kafka
-6、bin/kafka-run-class.sh kafka.tools.GetOffsetShell --topic msg-wx-opr --broker-list 10.226.0.222:9092
-7、bin/kafka-consumer-groups.sh --describe --group msg_send --bootstrap-server 10.226.0.222:9092
-8、bin/kafka-consumer-groups.sh --list --bootstrap-server 10.226.0.222:9092
+* 3、bin/kafka-topics.sh –alter –partitions 20 –topic test --zookeeper 127.0.0.1:2181/kafka
+* 4、bin/kafka-topics.sh --delete --topic ancdt-msg-push --zookeeper 127.0.0.1:2181/kafka
+* 5、bin/kafka-topics.sh --list --zookeeper 127.0.0.1:2181/kafka
+* 6、bin/kafka-run-class.sh kafka.tools.GetOffsetShell --topic msg-wx-opr --broker-list 10.226.0.222:9092
+* 7、bin/kafka-consumer-groups.sh --describe --group msg_send --bootstrap-server 10.226.0.222:9092
+* 8、bin/kafka-consumer-groups.sh --list --bootstrap-server 10.226.0.222:9092
