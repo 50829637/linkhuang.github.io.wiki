@@ -6,5 +6,7 @@
   * tar zxvf ./librdkafka-1.1.0.tar.gz
   * cd /xxx/librdkafka-1.1.0;  ./configure --prefix=/xxxx/librdkafka1.1
   * vi ./mklove/Makefile.base
-  *  设置 TOPDIR=/xxx/librdkafka-1.1.0
+  * 设置 TOPDIR=/xxx/librdkafka-1.1.0
+  * make
+  * make install
 # 
