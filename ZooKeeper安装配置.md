@@ -1,4 +1,5 @@
-# 下载地址：http://mirror.bit.edu.cn/apache/zookeeper/zookeeper-3.4.6/zookeeper-3.4.6.tar.gz
+# 下载地址:
+> * http://mirror.bit.edu.cn/apache/zookeeper/zookeeper-3.4.6/zookeeper-3.4.6.tar.gz
 
 # java环境准备：
 > * JAVA_HOME=/usr/java/jdk1.7.0_40
@@ -53,23 +54,23 @@
 *  ./zkCli.sh –server 127.0.0.1:2182
 
 * 7、常用命令，命令行工具的一些简单操作如下：
-    1. 显示根目录下、文件： ls / 使用 ls 命令来查看当前 ZooKeeper 中所包含的内容
-    2. 显示根目录下、文件： ls2 / 查看当前节点数据并能看到更新次数等数据
-    3. 创建文件，并设置初始内容： create /zk "test" 创建一个新的 znode节点“ zk ”以及与它关联的字符串
-    4. 获取文件内容： get /zk 确认 znode 是否包含我们所创建的字符串
-    5. 修改文件内容： set /zk "zkbak" 对 zk 所关联的字符串进行设置
-    6. 删除文件： delete /zk 将刚才创建的 znode 删除
-    7. 退出客户端： quit
-    8. 帮助命令： help
+> * 1. 显示根目录下、文件： ls / 使用 ls 命令来查看当前 ZooKeeper 中所包含的内容
+> * 2. 显示根目录下、文件： ls2 / 查看当前节点数据并能看到更新次数等数据
+> * 3. 创建文件，并设置初始内容： create /zk "test" 创建一个新的 znode节点“ zk ”以及与它关联的字符串
+> * 4. 获取文件内容： get /zk 确认 znode 是否包含我们所创建的字符串
+> * 5. 修改文件内容： set /zk "zkbak" 对 zk 所关联的字符串进行设置
+> * 6. 删除文件： delete /zk 将刚才创建的 znode 删除
+> * 7. 退出客户端： quit
+> * 8. 帮助命令： help
 
-客户端编程：
-1、编译zookeeper c库
-   安装C API
-   进入./zookeeper/src/c目录
-   ./configure
-   make
-   make install			
-  *编译的时候注意引入所在的头文件和动态库，默认安装时头文件在/usr/local/include/c-client-src中，动态库在/usr/local/lib中，使用多线程时注意-DTHREAD
+* 客户端编程：
+> 1、编译zookeeper c库
+>    安装C API
+>    进入./zookeeper/src/c目录
+>    ./configure
+>    make
+>    make install			
+>   *编译的时候注意引入所在的头文件和动态库，默认安装时头文件在/usr/local/include/c-client-src中，动态库在/usr/local/lib中，使用多线程时注意-DTHREAD
    
 
 *4.常见问题排查：
