@@ -8,49 +8,45 @@
 
 # 安装指令：一台机器上部署了3个server
 * 1、建立3个文件夹：
-> server1 server2 server3
-> mkdir server1 server2 server3
+> * server1 server2 server3
+> * mkdir server1 server2 server3
    
 * 2、在每个服务目录下分别建立：
-> mkdir server1/data
-> mkdir server1/dataLog
-> mkdir server1/logs
-> mkdir server1/zookeeper-3.4.6   -----解压安装包后自动生成
-   
-   //data dataLog logs zookeeper-3.3.2
+> * mkdir server1/data
+> * mkdir server1/dataLog
+> * mkdir server1/logs
+> * mkdir server1/zookeeper-3.4.6   -----解压安装包后自动生成
 
 * 3、进入data目录，创建myid文件，在里面输入服务的唯一码，比如1
-*   cd server1/data
-*   vi myid ---- 输入1，保存退出
+> * cd server1/data
+> * vi myid ---- 输入1，保存退出
 
 * 4、进入server1/zookeeper-3.3.2/conf目录，创建zoo.cfg配置文件,也可以把zoo_sample.cfg拷贝成zoo.cfg
-**  tickTime=2000
-**  initLimit=5```
-     ```syncLimit=2```
-     ```dataDir=xxxx/zookeeper/server1/data```
-     ```dataLogDir=xxx/zookeeper/server1/dataLog```
-     ```clientPort=2181```
-     ```clientPortAddress=127.0.0.1 (具体使用的IP地址，可选，不设的话，会绑定所有网卡)```
-     ```server.1=127.0.0.1:2888:3888```
-     ```server.2=127.0.0.1:2889:3889```
-     ```server.3=127.0.0.1:2890:3890 ```
-		
-    只是需要注意的是clientPort这个端口如果你是在1台机器上部署多个server,那么每台机器都要不同的clientPort，
-    比如我server1是2181,server2是2182，server3是2183，dataDir和dataLogDir也需要区分下。 
-
-    最后几行唯一需要注意的地方就是 server.X 这个数字就是对应 data/myid中的数字。
-    你在3个server的myid文件中分别写入了1，2，3，那么每个server中的zoo.cfg都配server.1,server.2,server.3就OK了。
-    因为在同一台机器上，后面连着的2个端口3个server都不要一样，否则端口冲突，其中第一个端口用来集群成员的信息交换，
-    第二个端口是在leader挂掉时专门用来进行选举leader所用。
+> * tickTime=2000
+> * initLimit=5
+> * syncLimit=2
+> * dataDir=xxxx/zookeeper/server1/data
+> * dataLogDir=xxx/zookeeper/server1/dataLog
+> * clientPort=2181
+> * clientPortAddress=127.0.0.1 (具体使用的IP地址，可选，不设的话，会绑定所有网卡)
+> * server.1=127.0.0.1:2888:3888
+> * server.2=127.0.0.1:2889:3889
+> * server.3=127.0.0.1:2890:3890
+> 		
+> * 只是需要注意的是clientPort这个端口如果你是在1台机器上部署多个server,那么每台机器都要不同的clientPort，
+> * 比如我server1是2181,server2是2182，server3是2183，dataDir和dataLogDir也需要区分下。 
+> * 最后几行唯一需要注意的地方就是 server.X 这个数字就是对应 data/myid中的数字。
+> * 你在3个server的myid文件中分别写入了1，2，3，那么每个server中的zoo.cfg都配server.1,server.2,server.3就OK了。
+> * 因为在同一台机器上，后面连着的2个端口3个server都不要一样，否则端口冲突，其中第一个端口用来集群成员的信息交换，
+> * 第二个端口是在leader挂掉时专门用来进行选举leader所用。
 
 *5、启动zookeeper
-*   cd server1/zookeeper-3.3.2/bin
-*   ./zkServer.sh start
-
-*	启动一个server,这时会报大量错误？其实没什么关系，
-*	因为现在集群只起了1台server，zookeeper服务器端起来会根据zoo.cfg的服务器列表发起选举leader的请求，
-*	因为连不上其他机器而报错，那么当我们起第二个zookeeper实例后，leader将会被选出，从而一致性服务开始可以使用，
-*	这是因为3台机器只要有2台可用就可以选出leader并且对外提供服务(2n+1台机器，可以容n台机器挂掉)。
+> * cd server1/zookeeper-3.3.2/bin
+> * ./zkServer.sh start
+> * 启动一个server,这时会报大量错误？其实没什么关系，
+> * 因为现在集群只起了1台server，zookeeper服务器端起来会根据zoo.cfg的服务器列表发起选举leader的请求，
+> * 因为连不上其他机器而报错，那么当我们起第二个zookeeper实例后，leader将会被选出，从而一致性服务开始可以使用，
+> * 这是因为3台机器只要有2台可用就可以选出leader并且对外提供服务(2n+1台机器，可以容n台机器挂掉)。
 	
 *6、客户端连接测试
 *  cd server1/zookeeper-3.3.2/bin
