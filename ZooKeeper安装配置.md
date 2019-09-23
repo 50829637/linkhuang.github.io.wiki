@@ -48,6 +48,9 @@
 > * 因为现在集群只起了1台server，zookeeper服务器端起来会根据zoo.cfg的服务器列表发起选举leader的请求，
 > * 因为连不上其他机器而报错，那么当我们起第二个zookeeper实例后，leader将会被选出，从而一致性服务开始可以使用，
 > * 这是因为3台机器只要有2台可用就可以选出leader并且对外提供服务(2n+1台机器，可以容n台机器挂掉)。
+
+*5.1 查看zookeeper当前机器角色
+> * ./zkServer.sh status
 	
 * 6、客户端连接测试
 *  cd server1/zookeeper-3.3.2/bin
