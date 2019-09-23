@@ -1,21 +1,21 @@
 # 下载地址：http://mirror.bit.edu.cn/apache/zookeeper/zookeeper-3.4.6/zookeeper-3.4.6.tar.gz
 
 # java环境准备：
-> * JAVA_HOME=/usr/java/jdk1.7.0_40
-> * CLASSPATH=.:$JAVA_HOME/lib.tools.jar
-> * PATH=$JAVA_HOME/bin:$PATH
-> * export JAVA_HOME CLASSPATH PATH
+> JAVA_HOME=/usr/java/jdk1.7.0_40
+> CLASSPATH=.:$JAVA_HOME/lib.tools.jar
+> PATH=$JAVA_HOME/bin:$PATH
+> export JAVA_HOME CLASSPATH PATH
 
 # 安装指令：一台机器上部署了3个server
 * 1、建立3个文件夹：
-*  server1 server2 server3
-*  mkdir server1 server2 server3
+> server1 server2 server3
+> mkdir server1 server2 server3
    
 * 2、在每个服务目录下分别建立：
-*   mkdir server1/data
-*   mkdir server1/dataLog
-*   mkdir server1/logs
-*   mkdir server1/zookeeper-3.4.6   -----解压安装包后自动生成
+> mkdir server1/data
+> mkdir server1/dataLog
+> mkdir server1/logs
+> mkdir server1/zookeeper-3.4.6   -----解压安装包后自动生成
    
    //data dataLog logs zookeeper-3.3.2
 
