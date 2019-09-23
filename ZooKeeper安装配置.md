@@ -41,7 +41,7 @@
 > * 因为在同一台机器上，后面连着的2个端口3个server都不要一样，否则端口冲突，其中第一个端口用来集群成员的信息交换，
 > * 第二个端口是在leader挂掉时专门用来进行选举leader所用。
 
-*5、启动zookeeper
+* 5、启动zookeeper
 > * cd server1/zookeeper-3.3.2/bin
 > * ./zkServer.sh start
 > * 启动一个server,这时会报大量错误？其实没什么关系，
@@ -49,7 +49,7 @@
 > * 因为连不上其他机器而报错，那么当我们起第二个zookeeper实例后，leader将会被选出，从而一致性服务开始可以使用，
 > * 这是因为3台机器只要有2台可用就可以选出leader并且对外提供服务(2n+1台机器，可以容n台机器挂掉)。
 	
-*6、客户端连接测试
+* 6、客户端连接测试
 *  cd server1/zookeeper-3.3.2/bin
 *  ./zkCli.sh –server 127.0.0.1:2182
 
@@ -63,21 +63,20 @@
 > * 7. 退出客户端： quit
 > * 8. 帮助命令： help
 
-* 客户端编程：
-> 1、编译zookeeper c库
->    安装C API
->    进入./zookeeper/src/c目录
->    ./configure
->    make
->    make install			
->   *编译的时候注意引入所在的头文件和动态库，默认安装时头文件在/usr/local/include/c-client-src中，动态库在/usr/local/lib中，使用多线程时注意-DTHREAD
+* 8、客户端编程：
+> * 1、编译zookeeper c库
+> * 安装C API
+> * 进入./zookeeper/src/c目录
+> * ./configure
+> * make
+> * make install			
+> * 编译的时候注意引入所在的头文件和动态库，默认安装时头文件在/usr/local/include/c-client-src中，动态库在/usr/local/lib中，使用多线程时注意-DTHREAD
    
 
 *4.常见问题排查：
-　　1）IPV6：经常遇到的一个问题，所有的服务都是正常安装，而且zk服务也启动正常；接下来教你排查zk问题，用netstat -anp |grep 2181;(如果没有修改端口的话)：a）。
-			可以查看zk系统的链接是否正常；b）。绑定的IP是否是IPV4，目前Java环境，如果用"0.0.0.0"来绑定服务的话，默认绑定到IPV6上，所以你看到的listen状态为":::2181"，
-			显然你用4段的IP死活连不上。
+> * IPV6：经常遇到的一个问题，所有的服务都是正常安装，而且zk服务也启动正常；接下来教你排查zk问题，用netstat -anp |grep 2181;(如果没有修改端口的话)：a）。
+> * 可以查看zk系统的链接是否正常；b）。绑定的IP是否是IPV4，目前Java环境，如果用"0.0.0.0"来绑定服务的话，默认绑定到IPV6上，所以你看到的listen状态为":::2181"，
+> * 显然你用4段的IP死活连不上。
 
-　　2）解决办法：vim zkServer.sh；在start)部分找到“ nohup $JAVA "-Dzookeeper.log.dir=${ZOO_LOG_DIR}"”，给其添加一个选项"-Djava.net.preferIPv4Stack=true"，
-								这样启动的时候就会自动绑定IPV4端的IP；hadoop启动时你是否也注意到这个问题了？
-								同时，为了规范日志，需要在脚本头上添加一行ZOO_LOG_DIR="/cache/zk/"即可，具体的日志策略请修改conf/log4j.properties文件。   
+> * 解决办法：vim zkServer.sh；在start)部分找到“ nohup $JAVA "-Dzookeeper.log.dir=${ZOO_LOG_DIR}"”，给其添加一个选项"-Djava.net.preferIPv4Stack=true"，这样启动的时候就会自动绑定IPV4端的IP；hadoop启动时你是否也注意到这个问题了？
+> * 同时，为了规范日志，需要在脚本头上添加一行ZOO_LOG_DIR="/cache/zk/"即可，具体的日志策略请修改conf/log4j.properties文件。   
