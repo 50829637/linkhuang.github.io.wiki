@@ -24,16 +24,16 @@
 *   vi myid ---- 输入1，保存退出
 
 * 4、进入server1/zookeeper-3.3.2/conf目录，创建zoo.cfg配置文件,也可以把zoo_sample.cfg拷贝成zoo.cfg
-`     tickTime=2000`
-     `initLimit=5`
-     `syncLimit=2`
-     `dataDir=xxxx/zookeeper/server1/data`
-     `dataLogDir=xxx/zookeeper/server1/dataLog`
-     `clientPort=2181`
-     `clientPortAddress=127.0.0.1 (具体使用的IP地址，可选，不设的话，会绑定所有网卡)`
-     `server.1=127.0.0.1:2888:3888`
-     `server.2=127.0.0.1:2889:3889`
-     `server.3=127.0.0.1:2890:3890 `
+**  tickTime=2000
+**  initLimit=5```
+     ```syncLimit=2```
+     ```dataDir=xxxx/zookeeper/server1/data```
+     ```dataLogDir=xxx/zookeeper/server1/dataLog```
+     ```clientPort=2181```
+     ```clientPortAddress=127.0.0.1 (具体使用的IP地址，可选，不设的话，会绑定所有网卡)```
+     ```server.1=127.0.0.1:2888:3888```
+     ```server.2=127.0.0.1:2889:3889```
+     ```server.3=127.0.0.1:2890:3890 ```
 		
     只是需要注意的是clientPort这个端口如果你是在1台机器上部署多个server,那么每台机器都要不同的clientPort，
     比如我server1是2181,server2是2182，server3是2183，dataDir和dataLogDir也需要区分下。 
