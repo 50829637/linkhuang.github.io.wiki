@@ -83,3 +83,9 @@
 
 > * 解决办法：vim zkServer.sh；在start)部分找到“ nohup $JAVA "-Dzookeeper.log.dir=${ZOO_LOG_DIR}"”，给其添加一个选项"-Djava.net.preferIPv4Stack=true"，这样启动的时候就会自动绑定IPV4端的IP；hadoop启动时你是否也注意到这个问题了？
 > * 同时，为了规范日志，需要在脚本头上添加一行ZOO_LOG_DIR="/cache/zk/"即可，具体的日志策略请修改conf/log4j.properties文件。   
+
+* 10 zookeeper机器迁移
+> * 先确认各台zookeeper上角色: ./zkServer.sh status
+> * 添加新节点，并把服务启动，配置中可以踢删要“删除的节点”
+> * 依次修改 follower 的配置文件，将“删除节点” 踢除，并添加新节点，并重启动zookeeper
+> * ./zkServer.sh stop ./zkServer.sh start
