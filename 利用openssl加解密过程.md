@@ -1,3 +1,6 @@
+#0、参考文献
+https://blog.csdn.net/d_a_r_k/article/details/51849740
+
 # 1、生成私钥
 * openssl genrsa -out key.pem 1024  
 `-out 指定生成文件，此文件包含公钥和私钥两部分，所以即可以加密，也可以解密`  
@@ -175,4 +178,42 @@ int main(int argc,char*argv[])
     return 0;  
 }  
 
+# 11、生成密钥
+`#include <stdio.h>`
+`#include <string.h>`
+`#include <stdlib.h>`
+`#include <openssl/bn.h>`
+`#include <openssl/rsa.h>`
+`#include <openssl/pem.h>`
+ 
+`int main(intargc,char*argv[])`
+`{`
+    `/* 产生RSA密钥 */`
+    `RSA *rsa = RSA_generate_key(1024, 65537, NULL, NULL);`
+ 
+    `printf("BIGNUM: %s\n", BN_bn2hex(rsa->n));`
+ 
+    `/* 提取私钥 */`
+    `printf("PRIKEY:\n");`
+    `PEM_write_RSAPrivateKey(stdout, rsa, NULL, NULL, 0, NULL, NULL);`
+ 
+    `/* 提取公钥 */`
+    `unsignedchar*n_b = (unsigned char*)calloc(RSA_size(rsa),sizeof(unsignedchar));`
+    `unsignedchar*e_b = (unsigned char*)calloc(RSA_size(rsa),sizeof(unsignedchar));`
+ 
+    `intn_size = BN_bn2bin(rsa->n, n_b);`
+    `intb_size = BN_bn2bin(rsa->e, e_b);`
+ 
+    `RSA *pubrsa = RSA_new();`
+    `pubrsa->n = BN_bin2bn(n_b, n_size, NULL);`
+    `pubrsa->e = BN_bin2bn(e_b, b_size, NULL);`
+ 
+    `printf("PUBKEY: \n");`
+    `PEM_write_RSAPublicKey(stdout, pubrsa);`
+ 
+    `RSA_free(rsa);`
+    `RSA_free(pubrsa);`
+ 
+    `return0;`
+`}`
 
