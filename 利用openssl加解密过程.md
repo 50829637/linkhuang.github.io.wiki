@@ -73,7 +73,6 @@
  `padding: 采取的解密方案`  
 
 # 10、RSA编程示例 加/解密
-`
 #include <stdio.h>  
 #include <stdlib.h>  
 #include <string.h>  
@@ -175,5 +174,5 @@ int main(int argc,char*argv[])
    
     return 0;  
 }  
-`
+
 
