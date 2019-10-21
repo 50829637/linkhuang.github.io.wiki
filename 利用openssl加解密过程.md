@@ -4,44 +4,44 @@
 `1024 生成密钥的长度`  
 
 # 2、提取PEM格式公钥
-* openssl rsa -in key.pem -pubout -out pubkey.pem
-* -in 指定输入的密钥文件
-* -out 指定提取生成公钥的文件(PEM公钥格式)
+* openssl rsa -in key.pem -pubout -out pubkey.pem  
+`-in 指定输入的密钥文件`  
+`-out 指定提取生成公钥的文件(PEM公钥格式)`  
 
 # 3、提取PEM RSAPublicKey格式公钥
-* openssl rsa -in key.pem -RSAPublicKey_out -out pubkey.pem
-* -in 指定输入的密钥文件
-* -out 指定提取生成公钥的文件(PEM RSAPublicKey格式)
+* openssl rsa -in key.pem -RSAPublicKey_out -out pubkey.pem  
+`-in 指定输入的密钥文件`  
+`-out 指定提取生成公钥的文件(PEM RSAPublicKey格式)`  
 
 # 4、公钥加密文件
-* openssl rsautl -encrypt -in input.file -inkey pubkey.pem -pubin -out output.file
-* -in 指定被加密的文件
-* -inkey 指定加密公钥文件
-* -pubin 表面是用纯公钥文件加密
-* -out 指定加密后的文件
+* openssl rsautl -encrypt -in input.file -inkey pubkey.pem -pubin -out output.file  
+`-in 指定被加密的文件`  
+`-inkey 指定加密公钥文件`  
+`-pubin 表面是用纯公钥文件加密`  
+`-out 指定加密后的文件`  
 
 # 5、私钥解密文件
-* openssl rsautl -decrypt -in input.file -inkey key.pem -out output.file
-* -in 指定需要解密的文件
-* -inkey 指定私钥文件
-* -out 指定解密后的文件
+* openssl rsautl -decrypt -in input.file -inkey key.pem -out output.file  
+`-in 指定需要解密的文件`  
+`-inkey 指定私钥文件`  
+`-out 指定解密后的文件`  
 
 # 6、RSA系列函数
-* //初始化一个RSA结构
-* RSA * RSA_new(void);
-  
-* //释放一个RSA结构
-* voidRSA_free(RSA *rsa);
- 
-* //RSA私钥产生函数
-* //产生一个模为num位的密钥对，e为公开的加密指数，一般为65537（0x10001）
-* RSA *RSA_generate_key(intnum, unsigned longe,void(*callback)(int,int,void*),void*cb_arg);
- 
-* //判断位数函数, 返回RSA模的位数
-* intRSA_size(constRSA *rsa);
- 
-* //测试p、q是否为素数
-* intRSA_check_key(RSA *rsa);
+`//初始化一个RSA结构`  
+`RSA * RSA_new(void);`  
+
+`//释放一个RSA结构`  
+`voidRSA_free(RSA *rsa);`  
+
+`//RSA私钥产生函数`  
+`//产生一个模为num位的密钥对，e为公开的加密指数，一般为65537（0x10001）`  
+`RSA *RSA_generate_key(intnum, unsigned longe,void(*callback)(int,int,void*),void*cb_arg);`  
+
+`//判断位数函数, 返回RSA模的位数`  
+`intRSA_size(constRSA *rsa);`  
+
+`//测试p、q是否为素数`  
+`intRSA_check_key(RSA *rsa);`  
 
 # 7、PEM系列函数
 * //从文件中加载RSAPublicKey格式公钥证书
