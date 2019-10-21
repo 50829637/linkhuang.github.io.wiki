@@ -1,7 +1,7 @@
 # 1、生成私钥
 * openssl genrsa -out key.pem 1024
-* -out 指定生成文件，此文件包含公钥和私钥两部分，所以即可以加密，也可以解密
-* 1024 生成密钥的长度
+`-out 指定生成文件，此文件包含公钥和私钥两部分，所以即可以加密，也可以解密`  
+`1024 生成密钥的长度`  
 
 # 2、提取PEM格式公钥
 * openssl rsa -in key.pem -pubout -out pubkey.pem
