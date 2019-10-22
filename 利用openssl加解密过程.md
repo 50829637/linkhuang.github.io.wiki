@@ -329,3 +329,261 @@ int main(int argc,char* argv[])
     return 0;
 }
 ```
+# 13、在内存中生成对称密钥，并转换成字符串，然后再使用字符串形式密钥加/解密
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <string>
+#include <openssl/rsa.h>
+#include <openssl/pem.h>
+#include <openssl/err.h>
+ 
+#define PRIKEY "/data/linkhuang/private.pem"
+#define PUBKEY "/data/linkhuang/pubkey.pem"
+#define BUFFSIZE 4096
+ 
+char* my_encrypt( char* str, char* pubkey_path )
+{
+    RSA *rsa = NULL;
+    FILE*fp = NULL;
+    char*en = NULL;
+    int len = 0;
+    int rsa_len = 0;
+ 
+    if((fp = fopen(pubkey_path,"r")) == NULL) {
+		printf("fopen(%s) failed. msg:[%s]\n", pubkey_path, strerror(errno));
+        return NULL;
+    }
+	//printf("fopen(%s) succ.\n", pubkey_path);
+
+    /* 读取公钥PEM，PUBKEY格式PEM使用PEM_read_RSA_PUBKEY函数 */
+   // if((rsa = PEM_read_RSAPublicKey(fp, NULL, NULL, NULL)) == NULL) {
+	if((rsa = PEM_read_RSA_PUBKEY(fp, NULL, NULL, NULL)) == NULL) {
+		printf("PEM_read_RSAPublicKey failed.\n");
+        return NULL;
+    }
+ 
+    //RSA_print_fp(stdout, rsa, 0);
+ 
+    len = strlen(str);
+    rsa_len = RSA_size(rsa);
+ 
+    en = (char*)malloc(rsa_len + 1);
+    memset(en, 0, rsa_len + 1);
+ 
+    if(RSA_public_encrypt(rsa_len, (unsigned char*)str, (unsigned char*)en, rsa, RSA_NO_PADDING) < 0) {
+		printf("RSA_public_encrypt failed.\n");
+        return NULL;
+    }
+ 
+    RSA_free(rsa);
+    fclose(fp);
+ 
+    return en;
+}
+char* my_decrypt(char* str,char* prikey_path)
+{
+    RSA * rsa = NULL;
+    FILE* fp = NULL;
+    char* de = NULL;
+    int rsa_len = 0;
+ 
+    if((fp = fopen(prikey_path,"r")) == NULL) {
+        return NULL;
+    }
+	//printf("fopen(%s) succ.\n", prikey_path);
+
+    if((rsa = PEM_read_RSAPrivateKey(fp, NULL, NULL, NULL)) == NULL) {
+        return NULL;
+    }
+ 
+    //RSA_print_fp(stdout, rsa, 0);
+ 
+    rsa_len = RSA_size(rsa);
+    de = (char*)malloc(rsa_len + 1);
+    memset(de, 0, rsa_len + 1);
+ 
+    if(RSA_private_decrypt(rsa_len, (unsigned char*)str, (unsigned char*)de, rsa, RSA_NO_PADDING) < 0) {
+        return NULL;
+    }
+ 
+    RSA_free(rsa);
+    fclose(fp);
+ 
+    return de;
+}
+
+int gen_pub_pri_key(std::string& p_strPriKey, std::string& p_strPubKey) 
+{
+	char priKey[10240], pubKey[10240];
+
+	RSA *rsa = RSA_generate_key(1024, 65537, NULL, NULL);
+
+	printf("gen_pub_pri_key PRIKEY:\n\n");
+	PEM_write_RSAPrivateKey(stdout, rsa, NULL, NULL, 0, NULL, NULL);
+
+	printf("gen_pub_pri_key PUBKEY: \n\n");
+	//PEM_write_RSAPublicKey(stdout, rsa);
+	PEM_write_RSA_PUBKEY(stdout, rsa);
+
+	//--------------------------------------------------
+	BIO    *bio = NULL;
+	bio = BIO_new(BIO_s_mem());
+	PEM_write_bio_RSAPrivateKey(bio, rsa, NULL, NULL, 0, NULL, NULL);
+
+	memset(priKey,0,sizeof(priKey));
+	int iLen = BIO_read(bio, priKey, sizeof(priKey)-1);
+	printf("program private key:[%d],\n[%s]\n", iLen, priKey);
+	BIO_free(bio);
+
+	//--------------------------------------------------
+	bio = BIO_new(BIO_s_mem());
+	//PEM_write_bio_RSAPublicKey(bio, rsa);
+	PEM_write_bio_RSA_PUBKEY(bio, rsa);
+
+	memset(pubKey,0,sizeof(pubKey));
+	iLen = BIO_read(bio, pubKey, sizeof(pubKey)-1);
+	printf("program public key:[%d],\n[%s]\n", iLen, pubKey);
+	BIO_free(bio);
+
+	//--------------------------------------------------
+	RSA_free(rsa);
+	
+	p_strPriKey = priKey;
+	p_strPubKey = pubKey;
+	return 0;
+}
+int parse_pri_pub_key(std::string& p_strPriKey, std::string& p_strPubKey) 
+{
+	RSA *rsa = RSA_new();
+
+	BIO *bio = NULL;
+
+	bio = BIO_new(BIO_s_mem());
+	BIO_write(bio, (const void *)p_strPriKey.c_str(), p_strPriKey.length());
+	PEM_read_bio_RSAPrivateKey(bio, &rsa, NULL, NULL);
+	printf("parse_pri_pub_key PRIKEY:\n\n");
+	PEM_write_RSAPrivateKey(stdout, rsa, NULL, NULL, 0, NULL, NULL);
+	BIO_free(bio);
+
+	bio = BIO_new(BIO_s_mem());
+	BIO_write(bio, (const void *)p_strPubKey.c_str(), p_strPubKey.length());
+	//PEM_read_bio_RSAPublicKey(bio, &rsa, NULL, NULL);
+	PEM_read_bio_RSA_PUBKEY(bio, &rsa, NULL, NULL);
+	printf("parse_pri_pub_key PUBKEY: \n\n");
+	//PEM_write_RSAPublicKey(stdout, rsa);
+	PEM_write_RSA_PUBKEY(stdout, rsa);
+	BIO_free(bio);
+
+	RSA_free(rsa);
+	return 0;
+}
+char* my_encrypt_with_pubkey( char* str, std::string& p_strPubKey, int& p_iRetLen )
+{
+	//-------------------------------------------------------------------------------------
+	char* en = NULL;
+	int   len = 0;
+	int   rsa_len = 0;
+
+	RSA*  rsa = RSA_new();
+	BIO*  bio = NULL;
+	
+	bio = BIO_new(BIO_s_mem());
+	BIO_write(bio, (const void *)p_strPubKey.c_str(), p_strPubKey.length());
+	//PEM_read_bio_RSAPublicKey(bio, &rsa, NULL, NULL);
+	PEM_read_bio_RSA_PUBKEY(bio, &rsa, NULL, NULL);
+	
+	//-------------------------------------------------------------------------------------
+	len = strlen(str);
+	rsa_len = RSA_size(rsa);
+
+	en = (char*)malloc(rsa_len + 1);
+	memset(en, 0, rsa_len + 1);
+
+	if( (p_iRetLen = RSA_public_encrypt(rsa_len, (unsigned char*)str, (unsigned char*)en, rsa, RSA_NO_PADDING)) < 0) 
+	{
+		p_iRetLen = 0 ;
+		printf("RSA_public_encrypt failed.\n");
+
+		BIO_free(bio);
+		RSA_free(rsa);
+		return NULL;
+	}
+
+	BIO_free(bio);
+	RSA_free(rsa);
+	return en;
+}
+char* my_decrypt_with_prikey( char* str, std::string& p_strPriKey, int& p_iRetLen )
+{
+	char* de = NULL;
+	int rsa_len = 0;
+
+	RSA*  rsa = RSA_new();
+	BIO*  bio = NULL;
+
+	bio = BIO_new(BIO_s_mem());
+	BIO_write(bio, (const void *)p_strPriKey.c_str(), p_strPriKey.length());
+	PEM_read_bio_RSAPrivateKey(bio, &rsa, NULL, NULL);
+
+	rsa_len = RSA_size(rsa);
+	de = (char*)malloc(rsa_len + 1);
+	memset(de, 0, rsa_len + 1);
+
+	if( (p_iRetLen = RSA_private_decrypt(rsa_len, (unsigned char*)str, (unsigned char*)de, rsa, RSA_NO_PADDING)) < 0) 
+	{
+		p_iRetLen = 0 ;
+		BIO_free(bio);
+		RSA_free(rsa);
+		return NULL;
+	}
+	BIO_free(bio);
+	RSA_free(rsa);
+	return de;
+}
+
+int main(int argc,char* argv[])
+{
+    char*src = "hello, world!";
+    char*en = NULL;
+    char*de = NULL;
+ 
+    printf("one src is: %s\n", src);
+ 
+    en = my_encrypt(src, PUBKEY);
+    //printf("one encrypt is: %s\n", en);
+ 
+    de= my_decrypt(en, PRIKEY);
+    printf("two decrypt is: %s\n", de);
+ 
+    if(en != NULL) {
+        free(en);
+    }
+ 
+    if(de != NULL) {
+        free(de);
+    }
+	
+	std::string str_pri_key = "" , str_pub_key = "" ;
+	gen_pub_pri_key(str_pri_key, str_pub_key);
+	parse_pri_pub_key(str_pri_key, str_pub_key);
+
+	int iLen =0 ;
+	en = my_encrypt_with_pubkey(src, str_pub_key, iLen);
+	printf("my_encrypt_with_pubkey return encrypt len:[%d]\n", iLen);
+
+	de= my_decrypt_with_prikey(en, str_pri_key, iLen);
+	printf("my_decrypt_with_prikey msg: %s\n", de);
+
+	if(en != NULL) {
+		free(en);
+	}
+
+	if(de != NULL) {
+		free(de);
+	}
+
+    return 0;
+}
+```
