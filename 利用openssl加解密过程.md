@@ -92,13 +92,13 @@ https://blog.csdn.net/d_a_r_k/article/details/51849740
 #define PUBKEY "pubkey.pem"  
 #define BUFFSIZE 4096  
  
-char*my_encrypt(char*str,char*pubkey_path)  
+char* my_encrypt(char* str,char* pubkey_path)  
 {  
     RSA *rsa = NULL;  
     FILE*fp = NULL;  
     char*en = NULL;  
-    intlen = 0;  
-    intrsa_len = 0;  
+    int len = 0;  
+    int rsa_len = 0;  
     
     if((fp = fopen(pubkey_path,"r")) == NULL) {  
         return NULL;  
@@ -106,7 +106,7 @@ char*my_encrypt(char*str,char*pubkey_path)
     
     /* 读取公钥PEM，PUBKEY格式PEM使用PEM_read_RSA_PUBKEY函数 */  
     if((rsa = PEM_read_RSAPublicKey(fp, NULL, NULL, NULL)) == NULL) {  
-        returnNULL;  
+        return NULL;  
     }  
     
     RSA_print_fp(stdout, rsa, 0);  
@@ -192,7 +192,7 @@ int main(int argc,char*argv[])
 #include <openssl/rsa.h>
 #include <openssl/pem.h>
  
-int main(intargc,char*argv[])
+int main(int argc,char* argv[])
 {
     /* 产生RSA密钥 */
     RSA *rsa = RSA_generate_key(1024, 65537, NULL, NULL);
@@ -204,8 +204,8 @@ int main(intargc,char*argv[])
     PEM_write_RSAPrivateKey(stdout, rsa, NULL, NULL, 0, NULL, NULL);
  
     /* 提取公钥 */
-    unsignedchar*n_b = (unsigned char*)calloc(RSA_size(rsa),sizeof(unsignedchar));
-    unsignedchar*e_b = (unsigned char*)calloc(RSA_size(rsa),sizeof(unsignedchar));
+    unsignedchar* n_b = (unsigned char*)calloc(RSA_size(rsa),sizeof(unsigned char));
+    unsignedchar* e_b = (unsigned char*)calloc(RSA_size(rsa),sizeof(unsigned char));
  
     intn_size = BN_bn2bin(rsa->n, n_b);
     intb_size = BN_bn2bin(rsa->e, e_b);
@@ -220,7 +220,7 @@ int main(intargc,char*argv[])
     RSA_free(rsa);
     RSA_free(pubrsa);
  
-    return0;
+    return 0;
 }
 ```
 
@@ -228,7 +228,6 @@ int main(intargc,char*argv[])
 ```c++
 #include <stdlib.h>
 #include <string.h>
- 
 #include <openssl/rsa.h>
 #include <openssl/pem.h>
  
@@ -236,18 +235,18 @@ constchar*n = "C7301B330C4E123E4FA9F54F49121E8CE07974D8BFEF1D39EC9245D573D66E7FA
  
 constchar*pubkey = "-----BEGIN RSA PUBLIC KEY-----\nMIGJAoGBAMcwGzMMThI+T6n1T0kSHozgeXTYv+8dOeySRdVz1m5/rCWPhuKwgWxr\nqHXxBnPmVeao30je/dtlXiU+1aSg+61Q1o6R0EWfnyN3u4yhWD4/g8BjQ6WhF3yQ\nP0mKbRQBXMl1UivkRGzR64fojvBahjrw3XxNQTz2A+30iT7sBjvjAgMBAAE=\n-----END RSA PUBLIC KEY-----";
  
-intmain(intargc,char*argv[])
+int main(int argc,char* argv[])
 {
     RSA    *rsa = NULL;
     BIO    *bio = NULL;
     BIGNUM *bne = NULL;
     BIGNUM *bnn = NULL;
-    FILE*fp = NULL;
-    unsignedlonge = 65537;
+    FILE* fp = NULL;
+    unsigned long e = 65537;
  
     if(argc < 2) {
         printf("%s pem|bignum args\n", argv[0]);
-        return-1;
+        return -1;
     }
  
     /* 将PEM转换为大数字符串 */
@@ -256,12 +255,12 @@ intmain(intargc,char*argv[])
             /* 从外部文件读 */
             fp = fopen(argv[2],"r");
             if(fp == NULL) {
-                return-1;
+                return -1;
             }
  
             rsa = PEM_read_RSAPublicKey(fp, &rsa, NULL, NULL);
             if(rsa == NULL) {
-                return-1;
+                return -1;
             }
         }
         else{
@@ -271,7 +270,7 @@ intmain(intargc,char*argv[])
  
             rsa = PEM_read_bio_RSAPublicKey(bio, &rsa, NULL, NULL);
             if(rsa == NULL) {
-                return-1;
+                return -1;
             }
         }
  
@@ -289,23 +288,22 @@ intmain(intargc,char*argv[])
     }
     /* 将大数字符串转换为PEM文件 */
     elseif(strcasecmp(argv[1], "pem") == 0) {
- 
         bne = BN_new();
         if(bne == NULL) {
-            return-1;
+            return -1;
         }
  
         bnn = BN_new();
         if(bnn == NULL) {
             BN_free(bne);
-            return-1;
+            return -1;
         }
  
         rsa = RSA_new();
         if(rsa == NULL) {
             BN_free(bnn);
             BN_free(bne);
-            return-1;
+            return -1;
         }
  
         rsa->e = bne;
@@ -325,9 +323,9 @@ intmain(intargc,char*argv[])
         RSA_free(rsa);
     }
     else{
-        return-1;
+        return -1;
     }
  
-    return0;
+    return 0;
 }
 ```
