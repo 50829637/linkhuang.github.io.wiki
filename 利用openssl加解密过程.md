@@ -330,7 +330,7 @@ int main(int argc,char* argv[])
 }
 ```
 # 13、在内存中生成对称密钥，并转换成字符串，然后再使用字符串形式密钥加/解密
-```
+```c++
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
