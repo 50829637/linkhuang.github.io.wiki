@@ -29,6 +29,10 @@ https://blog.csdn.net/d_a_r_k/article/details/51849740
 `-inkey 指定私钥文件`  
 `-out 指定解密后的文件`  
 
+# 5.0 私钥加密/公钥解密
+* openssl rsautl -sign -in msg.txt -inkey private.pem -out enc.txt
+* openssl rsautl -verify -in enc.txt -inkey public.pem -pubin -out dec.txt
+
 # 6、RSA系列函数
 `//初始化一个RSA结构`  
 `RSA * RSA_new(void);`  
