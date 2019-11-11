@@ -25,3 +25,22 @@ export LD_LIBRARY_PATH=/xxxx/soft/protobuf3.0/lib64:$LD_LIBRARY_PATH
 
 使之生效：source /etc/profile
 ```
+
+2、安装protoc-gin-go
+```
+cd $GOPATH
+go get -u github.com/golang/protobuf/protoc-gen-go
+cd  github.com/golang/protobuf/protoc-gen-go
+go  build
+go  install
+注意，如此安装后，会在$GOPATH/bin 产生 protoc-gen-go.exe 文件
+建议将它加入PATH目录
+vi /etc/profile
+export PATH=/xxxx/soft/protobuf3.0/bin:$GOPATH/bin:$PATH
+```
+
+3、将xxx.proto生成go代码
+```
+cd 到相应的目录
+protoc  --go_out=./  ./xxxx.proto
+```
