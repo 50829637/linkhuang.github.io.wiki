@@ -17,4 +17,11 @@ b、vi CMakeList.txt
    set(BUILD_SHARED_LIBS ON)
 c、cmake -DCMAKE_INSTALL_PREFIX=/xxxx/soft/protobuf3.0 ./
 d、make & make install
+
+加入环境变量：
+vi /etc/profile
+export PATH=/xxxx/soft/protobuf3.0/bin:$PATH
+export LD_LIBRARY_PATH=/xxxx/soft/protobuf3.0/lib64:$LD_LIBRARY_PATH
+
+使之生效：source /etc/profile
 ```
