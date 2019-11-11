@@ -17,3 +17,4 @@ b、vi CMakeList.txt
    set(BUILD_SHARED_LIBS ON)
 c、cmake -DCMAKE_INSTALL_PREFIX=/xxxx/soft/protobuf3.0 ./
 d、make & make install
+```
