@@ -3,7 +3,7 @@
 
 # java环境准备：
 > * JAVA_HOME=/usr/java/jdk1.7.0_40
-> * CLASSPATH=.:$JAVA_HOME/lib.tools.jar
+> * CLASSPATH=.:$JAVA_HOME/lib/tools.jar:$JAVA_HOME/lib/dt.jar
 > * PATH=$JAVA_HOME/bin:$PATH
 > * export JAVA_HOME CLASSPATH PATH
 
