@@ -1,11 +1,12 @@
 # 下载地址:
 > * http://mirror.bit.edu.cn/apache/zookeeper/zookeeper-3.4.6/zookeeper-3.4.6.tar.gz
 
-# java环境准备：
+# java环境准备：修改本人环境：vi ~/.bash_profile  修改所有人环境：vi /etc/profile
 > * JAVA_HOME=/usr/java/jdk1.7.0_40
 > * CLASSPATH=.:$JAVA_HOME/lib/tools.jar:$JAVA_HOME/lib/dt.jar
 > * PATH=$JAVA_HOME/bin:$PATH
 > * export JAVA_HOME CLASSPATH PATH
+> * 使之生效 source ~/.bash_profile
 
 # 安装指令：一台机器上部署了3个server
 * 1、建立3个文件夹：
