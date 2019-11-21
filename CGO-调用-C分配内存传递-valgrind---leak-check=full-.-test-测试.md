@@ -4,53 +4,23 @@ package main
 #include <string.h>
 #include <stdlib.h>
 
-//int loop(int** list_data, int leng, char** data)
-//{
-//  int* m = (int*)list_data;
-//  int sum = 0;
-//  int i;
-//  for(i=0; i<leng; i++)
-//  {
-//    sum += m[i];
-//  }
-//  *data = "finised task";
-//  return sum;
-//}
-int Sum(int* list_data, int leng, char* p_retData)
-{
-	int sum = 0;
-	int i;
-	for(i=0; i<leng; i++)
-	{
-		sum += list_data[i];
-	}
-
-	strcpy(p_retData,"nice to see you");
-	return sum;
-}
-int Sum2(int* list_data, int leng, char** p_retData)
-{
-	int sum = 0;
-	int i;
-	for(i=0; i<leng; i++)
-	{
-		sum += list_data[i];
-	}
-
-	*p_retData = malloc(100);
-	memset(*p_retData,0,100);
-	strcpy(*p_retData,"nice to see you");
-
-	return sum;
-}
-int ShowChar(char* p_pcData, int p_iDataLen)
+int BusiDeal(char* p_pcInData, int p_iInDataLen, char* p_pcOutData, int p_iMaxOutlen, char** p_pcNewOutData)
 {
 	int i ;
-    for(i=0; i<p_iDataLen; i++ )
-	   printf("[%x] ", *(p_pcData + i));
-	printf("\n done\n");
+    for(i=0; i<p_iInDataLen; i++ )
+	   printf("[%c] ", *(p_pcInData + i));
+	printf("\n request data print done.\n");
 
-	return 99;
+	strcpy(p_pcInData,"inn");
+	strcpy(p_pcOutData,"abc");
+	//for(i=0; i<3; i++ )
+	//	*(p_pcOutData + i) = 'a';
+
+	*p_pcNewOutData = malloc(1024);
+	memset(*p_pcNewOutData,0,1024);
+	strcpy(*p_pcNewOutData,"nice to see you");
+
+	return strlen(*p_pcNewOutData);
 }
 */
 import "C"
@@ -60,20 +30,29 @@ import (
 	"fmt"
 )
 func main () {
-	var ids []int = []int{1,2,3,5}
-	////var res []byte = make([]byte,100)
-	leng := C.int(len(ids))
-	//le := C.Sum((*C.int)(unsafe.Pointer(&ids[0])), leng, (*C.char)(unsafe.Pointer(&res[0])))
+	//var ids []int = []int{1,2,3,5}
+	//////var res []byte = make([]byte,100)
+	//leng := C.int(len(ids))
+	////le := C.Sum((*C.int)(unsafe.Pointer(&ids[0])), leng, (*C.char)(unsafe.Pointer(&res[0])))
+	//
+	//var res *C.char
+	//le := C.Sum2((*C.int)(unsafe.Pointer(&ids[0])), leng, (**C.char)(unsafe.Pointer(&res)))
+	//
+	//fmt.Println(le)
+	//fmt.Println(C.GoString(res))
+	//fmt.Println(ids)
+	//C.free(unsafe.Pointer(res))
 
-	var res *C.char
-	le := C.Sum2((*C.int)(unsafe.Pointer(&ids[0])), leng, (**C.char)(unsafe.Pointer(&res)))
+	var newRetPtr *C.char = nil
+	inData :=[]byte("123456")
+	outData := make([]byte,7);
 
-	fmt.Println(le)
-	fmt.Println(C.GoString(res))
-	fmt.Println(ids)
-	C.free(unsafe.Pointer(res))
-
-	//msg :=[]byte("123456")
-	//iRet := C.ShowChar((*C.char)(unsafe.Pointer(&msg[0])), 6)
-	//fmt.Printf("%d\n", )
+	iRet := C.BusiDeal((*C.char)(unsafe.Pointer(&inData[0])), 6, (*C.char)(unsafe.Pointer(&outData[0])), 7, &newRetPtr)
+	fmt.Printf("inData Buffer:[%s]\n", string(inData))
+	fmt.Printf("outData Buffer:[%s]\n", string(outData))
+	if newRetPtr != nil {
+		fmt.Printf("newData Buffer:[%s]\n", C.GoString(newRetPtr))
+		C.free(unsafe.Pointer(newRetPtr))
+	}
+	fmt.Printf("%d\n", int(iRet))
 }
