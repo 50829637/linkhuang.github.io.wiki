@@ -1,4 +1,4 @@
-package main
+```package main
 /*
 #include <stdio.h>
 #include <string.h>
@@ -56,3 +56,4 @@ func main () {
 	}
 	fmt.Printf("%d\n", int(iRet))
 }
+```
