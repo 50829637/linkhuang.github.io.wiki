@@ -5,7 +5,10 @@
 ``` go get -u github.com/golang/protobuf/protoc-gen-go ```
 # 4、安装 grpc
 ``` go get google.golang.org/grpc ```
-
+# 4.0 用户环境
+```
+将$GOPATH/bin 加入到 /etc/profile
+```
 # 5、编写 proto文件,test.proto
 ```
 syntax = "proto3";
