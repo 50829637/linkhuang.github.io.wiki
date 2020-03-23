@@ -31,3 +31,8 @@ message Res {
 }
 // PS：jsonStr和backJson只是随手写的名字，并没有用json
 ```
+# 6、生成go 服务端、客户端代码
+```
+  // protoc --go_out=plugins=grpc:{输出目录}  {proto文件}
+  protoc --go_out=plugins=grpc:./test/ ./test.proto
+```
