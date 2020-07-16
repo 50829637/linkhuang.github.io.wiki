@@ -7,3 +7,5 @@
 
 # 修改配置
   vi /etc/influxdb/influxdb.conf
+# 启动
+   /usr/bin/influxd run
