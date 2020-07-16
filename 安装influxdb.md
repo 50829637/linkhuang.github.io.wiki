@@ -1,6 +1,6 @@
 # 下载influxdb
 `1、https://www.influxdata.com/get-influxdb/`
 `安装:
- a、rpm -ivh influxdb-1.8.1.x86_64.rpm
- b、systemctl enable influxdb
- c、systemctl start influxdb`
+# a、rpm -ivh influxdb-1.8.1.x86_64.rpm
+# b、systemctl enable influxdb
+# c、systemctl start influxdb`
