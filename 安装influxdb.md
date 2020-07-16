@@ -4,3 +4,6 @@
 # a、rpm -ivh influxdb-1.8.1.x86_64.rpm
 # b、systemctl enable influxdb
 # c、systemctl start influxdb`
+
+# 修改配置
+  vi /etc/influxdb/influxdb.conf
