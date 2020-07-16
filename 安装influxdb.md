@@ -9,3 +9,5 @@
   vi /etc/influxdb/influxdb.conf
 # 启动
    /usr/bin/influxd run
+#客户端连接
+  influx -precision rfc3339 -host 10.193.14.38 -port 8080
