@@ -20,3 +20,9 @@
   a、下载Grafana包
   b、安装字体:yum install urw-fonts
   c、安装grafana: rpm -vih ...
+# 修改配置
+  vi /etc/grafana/grafana.ini 
+# 启动服务
+  /bin/systemctl daemon-reload
+  /bin/systemctl enable grafana-server.service
+  /bin/systemctl start grafana-server.service  
