@@ -101,6 +101,9 @@
 *  fi
 *  查看 export KAFKA_JVM_PERFORMANCE_OPTS="-server -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+DisableExplicitGC -Djava.awt.headless=true"
 
+## 配置kafka
+*  vi xxxx/config/server.properties
+
 ## 启动kafka
 *  ./bin/kafka-server-start.sh -daemon ./config/server.properties &
 
