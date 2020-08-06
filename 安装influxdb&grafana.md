@@ -7,11 +7,11 @@
 # 修改配置：vi /etc/influxdb/influxdb.conf
 # 启动：/usr/bin/influxd run
 # 客户端连接
-* influx -precision rfc3339 -host 10.193.14.38 -port 8080
-* create database monitor_data_202099
-* CREATE RETENTION POLICY "three_day_rp" ON "monitor_data_202099" DURATION 30d REPLICATION 1 DEFAULT
-* show retention policies on monitor_data_202099
-* DROP RETENTION POLICY "autogen" ON "monitor_data_202099"
+* influx -precision rfc3339 -host xxx.xxx.xxx.xx -port 8080
+* create database db_name22020
+* CREATE RETENTION POLICY "three_day_rp" ON "db_name22020" DURATION 30d REPLICATION 1 DEFAULT
+* show retention policies on db_name22020
+* DROP RETENTION POLICY "autogen" ON "db_name22020"
 
 # 安装grafana
 * a、下载Grafana包
