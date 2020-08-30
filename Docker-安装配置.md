@@ -6,3 +6,7 @@
 > 3. 清华大学源: yum-config-manager --add-repo https://mirrors.tuna.tsinghua.edu.cn/docker-ce/linux/centos/docker-ce.repo
 * 安装 docker Engine-Community 和 containerd:
 > 1. yum install docker-ce docker-ce-cli containerd.io
+* 启动 docker
+> 1. systemctl start docker
+* 运行 docker
+> 1. docker run hello-world
