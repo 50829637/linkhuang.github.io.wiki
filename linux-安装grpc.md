@@ -50,16 +50,35 @@ b、git clone https://github.com/google/go-genproto
 c、mv ./go-genproto ./genproto
 ```
 
-# 2、安装 protoc 3.0及以上版本
- ```  go get -u github.com/golang/protobuf/proto ```
-# 3、安装 protoc-gen-go
-``` go get -u github.com/golang/protobuf/protoc-gen-go ```
+# 5、下载依赖包
+```
+a、cd $GOPATH/src/golang.org/x   (没有的话就新建)
+b、git clone https://github.com/golang/net.git
+c、git clone https://github.com/golang/text.git
+d、go get -u github.com/golang/protobuf/proto 
+```
 
-# 4.0 用户环境
+# 6、安装 protoc-gen-go
+``` 
+a、go get github.com/golang/protobuf/protoc-gen-go
+b、go get google.golang.org/grpc/cmd/protoc-gen-go-grpc  (有可能因为访问google失败而导致失败，失败就算了，后面编译proto时需要注意编译选项)
+c、vi /etc/profile  export PATH=$PATH:$GOPATH/bin
+d、source /etc/profile
 ```
-将$GOPATH/bin 加入到 /etc/profile
+# 7、生成 hello world 服务端、客户端代码
 ```
-# 5、编写 proto文件,test.proto
+ a、cd $GOPATH/src/google.golang.org\grpc\examples\helloworld
+ b、protoc --go_out=. --go_opt=paths=source_relative --go-grpc_out=. --go-grpc_opt=paths=source_relative helloworld/helloworld.proto
+   若是第6步时，protoc-gen-go-grpc 下载失败，则选项:
+   protoc --go_out=. --go_opt=paths=source_relative helloworld/helloworld.proto
+
+ other:
+ // protoc --go_out=plugins=grpc:{输出目录}  {proto文件}
+  protoc --go_out=plugins=grpc:./test/ ./test.proto
+```
+
+
+# 8、编写 proto文件,test.proto
 ```
 syntax = "proto3";
 // 定义包名
@@ -83,9 +102,4 @@ message Res {
   string backJson = 1;
 }
 // PS：jsonStr和backJson只是随手写的名字，并没有用json
-```
-# 6、生成go 服务端、客户端代码
-```
-  // protoc --go_out=plugins=grpc:{输出目录}  {proto文件}
-  protoc --go_out=plugins=grpc:./test/ ./test.proto
 ```
