@@ -65,7 +65,7 @@ b、go get google.golang.org/grpc/cmd/protoc-gen-go-grpc  (有可能因为访问
 c、vi /etc/profile  export PATH=$PATH:$GOPATH/bin
 d、source /etc/profile
 ```
-# 7、生成 hello world 服务端、客户端代码
+# 7、生成 hello world 服务端、客户端协议代码
 ```
  a、cd $GOPATH/src/google.golang.org\grpc\examples\helloworld
  b、protoc --go_out=. --go_opt=paths=source_relative --go-grpc_out=. --go-grpc_opt=paths=source_relative helloworld/helloworld.proto
@@ -75,6 +75,9 @@ d、source /etc/profile
  other:
  // protoc --go_out=plugins=grpc:{输出目录}  {proto文件}
   protoc --go_out=plugins=grpc:./test/ ./test.proto
+
+ c、运行 hello world 服务端程序: go run $GOPATH/google.golang.org/grpc/examples/helloworld/greeter_server/main.go (若是没有采用gen-go-grpc编译，则直接将main.go 第37行 pb.UnimplementedGreeterServer 注释掉)
+ d、运行 hello world 客户端程序: go run $GOPATH/google.golang.org/grpc/examples/helloworld/greeter_client/main.go
 ```
 
 
