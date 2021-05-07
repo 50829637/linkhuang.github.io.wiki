@@ -9,15 +9,8 @@
 4. clickhouse-server-21.4.6.55-2.noarch.rpm
 
 # 安装指令
-1. tar -xzvf clickhouse-common-static-$LATEST_VERSION.tgz
-*  sudo clickhouse-common-static-$LATEST_VERSION/install/doinst.sh
+1. rpm -vih clickhouse-common-static-21.4.6.55-2.x86_64.rpm
+2. rpm -vih clickhouse-common-static-dbg-21.4.6.55-2.x86_64.rpm
+3. rpm -vih clickhouse-client-21.4.6.55-2.noarch.rpm
+4. rpm -vih clickhouse-server-21.4.6.55-2.noarch.rpm
 
-2. tar -xzvf clickhouse-common-static-dbg-$LATEST_VERSION.tgz
-*  sudo clickhouse-common-static-dbg-$LATEST_VERSION/install/doinst.sh
-
-3. tar -xzvf clickhouse-server-$LATEST_VERSION.tgz
-* sudo clickhouse-server-$LATEST_VERSION/install/doinst.sh
-* sudo /etc/init.d/clickhouse-server start
-
-4. tar -xzvf clickhouse-client-$LATEST_VERSION.tgz
-* sudo clickhouse-client-$LATEST_VERSION/install/doinst.sh
