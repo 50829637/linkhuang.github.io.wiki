@@ -14,3 +14,7 @@
 3. rpm -vih clickhouse-client-21.4.6.55-2.noarch.rpm
 4. rpm -vih clickhouse-server-21.4.6.55-2.noarch.rpm
 
+# 查看clickhouse用户是否自动创建
+1. cat /etc/passwd |grep clickhouse
+
+#修改配置文件
