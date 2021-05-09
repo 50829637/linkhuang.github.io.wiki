@@ -48,7 +48,7 @@ d. rpm --rebuilddb
 # 启动服务(自动)
 1. sudo service clickhouse-server start
 
-# 用户及权限设置
+# 用户及权限设置( /etc/clickhouse-server/user.xml )
 ~~~
 <users>
       <admin>  ## clickhouse自带default用户，但是该用户拥有所有权限且没有设置登陆密码和开启RBAC
@@ -73,4 +73,10 @@ d. rpm --rebuilddb
 4.networks 运行访问的客户端ip、host
 5.profile clickhouse角色
 6.quota 配额，分配给该用户的资源
+~~~
+
+# 服务全局配置( /etc/clickhouse-server/config.xml )
+~~~
+## 用来存储创建的用户和角色
+<access_control_path>/var/lib/clickhouse/access/</access_control_path>
 ~~~
