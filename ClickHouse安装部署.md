@@ -74,6 +74,7 @@ d. rpm --rebuilddb
 5.networks 运行访问的客户端ip、host
 6.profile clickhouse角色
 7.quota 配额，分配给该用户的资源
+8.allow_databases 允许访问的数据库
 
 shell下生成sha256签名串方法:
 > PASSWORD="12345678"; echo "$PASSWORD"; echo -n "$PASSWORD" | sha256sum | tr -d '-'
