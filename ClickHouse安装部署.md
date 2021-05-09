@@ -36,11 +36,13 @@ d. rpm --rebuilddb
 1. chown clickhouse.clickhouse /var/lib/clickhouse -R
 2. chown clickhouse.clickhouse /var/log/clickhouse-server -R
 3. chown clickhouse.clickhouse /etc/clickhouse-server -R
+~~~
+1. /var/lib/clickhouse : 默认的数据存储目录，通常会修改，将数据保存到大容量磁盘路径中
+2. /var/log/cilckhouse-server : 默认保存日志的目录，通常会修改，将数据保存到大容量磁盘路径中
+~~~
 
 # 启动服务(手工)
 1. su - clickhouse; clickhouse-server --config-file=/etc/clickhouse-server/config.xml & 
 2. clickhouse-client 能连接成功，就表示启动成功
 
 # 启动服务(自动)
-1. /var/lib/clickhouse : 默认的数据存储目录，通常会修改，将数据保存到大容量磁盘路径中
-2. /var/log/cilckhouse-server : 默认保存日志的目录，通常会修改，将数据保存到大容量磁盘路径中
