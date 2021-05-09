@@ -89,7 +89,7 @@ shell下生成sha256签名串方法:
 
 # quota 使用限制
 ~~~
-<statbox>
+<statbox>  //quota名称，应用创建用户时，对应的<quota></quota>
     <!-- Restrictions for a time period. You can set many intervals with different restrictions. -->
     <interval>
         <!-- Length of the interval. -->
