@@ -53,26 +53,26 @@ d. rpm --rebuilddb
 <users>
       <admin>  ## clickhouse自带default用户，但是该用户拥有所有权限且没有设置登陆密码和开启RBAC
         <password>pwd</password>
-
+        <password_sha256_hex>11781b0abbc1369d0e7037e218906fd03ab2c6f9084abef15137556b24996808</password_sha256_hex>
         <access_management>1</access_management>
-
         <networks incl="networks" replace="replace">
                 <ip>::/0</ip>
         </networks>
-
         <profile>default</profile>
-
         <quota>default</quota>
-
       </admin>
 </users>
 
 1.access_management 默认为0，设置为1标识开启RBAC权限控制。
 2.admin 配置的用户名
 3.password 用户对应的密码
-4.networks 运行访问的客户端ip、host
-5.profile clickhouse角色
-6.quota 配额，分配给该用户的资源
+4.password_sha256_hex 与password二选一，采用sha256散列
+5.networks 运行访问的客户端ip、host
+6.profile clickhouse角色
+7.quota 配额，分配给该用户的资源
+
+shell下生成sha256签名串方法:
+> PASSWORD="12345678"; echo "$PASSWORD"; echo -n "$PASSWORD" | sha256sum | tr -d '-'
 ~~~
 
 # 服务全局配置( /etc/clickhouse-server/config.xml )
