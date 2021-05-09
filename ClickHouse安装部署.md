@@ -60,6 +60,10 @@ d. rpm --rebuilddb
         </networks>
         <profile>default</profile>
         <quota>default</quota>
+        <allow_databases>
+           <database>default</database>
+           <database>testdb</database>
+        </allow_databases>
       </admin>
 </users>
 
