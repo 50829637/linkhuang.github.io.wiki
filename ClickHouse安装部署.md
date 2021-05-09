@@ -48,3 +48,29 @@ d. rpm --rebuilddb
 # 启动服务(自动)
 1. sudo service clickhouse-server start
 
+# 用户及权限设置
+~~~
+<users>
+      <admin>  ## clickhouse自带default用户，但是该用户拥有所有权限且没有设置登陆密码和开启RBAC
+        <password>pwd</password>
+
+        <access_management>1</access_management>
+
+        <networks incl="networks" replace="replace">
+                <ip>::/0</ip>
+        </networks>
+
+        <profile>default</profile>
+
+        <quota>default</quota>
+
+      </admin>
+</users>
+
+1.access_management 默认为0，设置为1标识开启RBAC权限控制。
+2.admin 配置的用户名
+3.password 用户对应的密码
+4.networks 运行访问的客户端ip、host
+5.profile clickhouse角色
+6.quota 配额，分配给该用户的资源
+~~~
