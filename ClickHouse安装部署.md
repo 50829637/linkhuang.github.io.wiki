@@ -82,6 +82,41 @@ shell下生成sha256签名串方法:
 
 # 服务全局配置( /etc/clickhouse-server/config.xml )
 ~~~
-## 用来存储创建的用户和角色
+
+# 用来存储创建的用户和角色
 <access_control_path>/var/lib/clickhouse/access/</access_control_path>
+~~~
+
+# quota 使用限制
+~~~
+<statbox>
+    <!-- Restrictions for a time period. You can set many intervals with different restrictions. -->
+    <interval>
+        <!-- Length of the interval. -->
+        <duration>3600</duration>
+
+        <queries>1000</queries>
+        <errors>100</errors>
+        <result_rows>1000000000</result_rows>
+        <read_rows>100000000000</read_rows>
+        <execution_time>900</execution_time>
+    </interval>
+
+    <interval>
+        <duration>86400</duration>
+
+        <queries>10000</queries>
+        <errors>1000</errors>
+        <result_rows>5000000000</result_rows>
+        <read_rows>500000000000</read_rows>
+        <execution_time>7200</execution_time>
+    </interval>
+</statbox>
+
+以下是可以限制的金额:
+queries – The total number of requests.
+errors – The number of queries that threw an exception.
+result_rows – The total number of rows given as the result.
+read_rows – The total number of source rows read from tables for running the query, on all remote servers.
+execution_time – The total query execution time, in seconds (wall time).
 ~~~
