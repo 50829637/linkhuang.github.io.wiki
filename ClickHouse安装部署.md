@@ -46,3 +46,5 @@ d. rpm --rebuilddb
 2. clickhouse-client 能连接成功，就表示启动成功
 
 # 启动服务(自动)
+1. sudo service clickhouse-server start
+
