@@ -9,10 +9,10 @@
 4. clickhouse-server-21.4.6.55-2.noarch.rpm
 
 # 安装指令
-1. rpm -vih clickhouse-common-static-21.4.6.55-2.x86_64.rpm 
-2. rpm -vih clickhouse-common-static-dbg-21.4.6.55-2.x86_64.rpm
-3. rpm -vih clickhouse-client-21.4.6.55-2.noarch.rpm
-4. rpm -vih clickhouse-server-21.4.6.55-2.noarch.rpm
+1. rpm -vih clickhouse-common-static-21.4.6.55-2.x86_64.rpm --force --nodeps
+2. rpm -vih clickhouse-common-static-dbg-21.4.6.55-2.x86_64.rpm --force --nodeps
+3. rpm -vih clickhouse-client-21.4.6.55-2.noarch.rpm --force --nodeps
+4. rpm -vih clickhouse-server-21.4.6.55-2.noarch.rpm --force --nodeps
 5. 若发现rpm安装报错： 
 ~~~
 warning: clickhouse-common-static-21.4.6.55-2.x86_64.rpm: Header V4 RSA/SHA1 Signature, key ID e0c56bd4: NOKEY
@@ -30,7 +30,7 @@ d. rpm --rebuilddb
 
 # 查看clickhouse用户是否自动创建
 1. cat /etc/passwd |grep clickhouse
-2. useradd clickhouse.clickhouse -p 123456
+2. useradd clickhouse -g clickhouse
 
 # 修改相关目录权限
 1. chown clickhouse.clickhouse /var/lib/clickhouse -R
@@ -42,4 +42,5 @@ d. rpm --rebuilddb
 2. clickhouse-client 能连接成功，就表示启动成功
 
 # 启动服务(自动)
-1. 
+1. /var/lib/clickhouse : 默认的数据存储目录，通常会修改，将数据保存到大容量磁盘路径中
+2. /var/log/cilckhouse-server : 默认保存日志的目录，通常会修改，将数据保存到大容量磁盘路径中
