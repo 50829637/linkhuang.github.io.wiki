@@ -129,3 +129,25 @@
 * 6、bin/kafka-run-class.sh kafka.tools.GetOffsetShell --topic msg-wx-opr --broker-list 10.226.0.222:9092
 * 7、bin/kafka-consumer-groups.sh --describe --group msg_send --bootstrap-server 10.226.0.222:9092
 * 8、bin/kafka-consumer-groups.sh --list --bootstrap-server 10.226.0.222:9092
+
+## kafka运行指标
+~~~
+java -jar cmdline-jmxclient.jar -:- 0.0.0.0:9999 kafka.network:name=RequestQueueSize,type=RequestChannel Value >> temp 2>&1
+
+java -jar cmdline-jmxclient.jar -:- 0.0.0.0:9999 kafka.server:name=TotalProduceRequestsPerSec,type=BrokerTopicMetrics OneMinuteRate >> temp 2>&1
+java -jar cmdline-jmxclient.jar -:- 0.0.0.0:9999 kafka.server:name=TotalFetchRequestsPerSec,type=BrokerTopicMetrics OneMinuteRate >> temp 2>&1
+java -jar cmdline-jmxclient.jar -:- 0.0.0.0:9999 kafka.server:name=FailedProduceRequestsPerSec,type=BrokerTopicMetrics OneMinuteRate >> temp 2>&1
+java -jar cmdline-jmxclient.jar -:- 0.0.0.0:9999 kafka.server:name=FailedFetchRequestsPerSec,type=BrokerTopicMetrics OneMinuteRate >> temp 2>&1
+
+java -jar cmdline-jmxclient.jar -:- 0.0.0.0:9999 kafka.network:name=RequestsPerSec,request=Produce,type=RequestMetrics OneMinuteRate >> temp 2>&1
+java -jar cmdline-jmxclient.jar -:- 0.0.0.0:9999 kafka.network:name=LocalTimeMs,request=Produce,type=RequestMetrics 95thPercentile >> temp 2>&1
+java -jar cmdline-jmxclient.jar -:- 0.0.0.0:9999 kafka.network:name=RemoteTimeMs,request=Produce,type=RequestMetrics 95thPercentile >> temp 2>&1
+java -jar cmdline-jmxclient.jar -:- 0.0.0.0:9999 kafka.network:name=TotalTimeMs,request=Produce,type=RequestMetrics 95thPercentile >> temp 2>&1
+
+java -jar cmdline-jmxclient.jar -:- 0.0.0.0:9999 kafka.network:name=RequestsPerSec,request=FetchConsumer,type=RequestMetrics OneMinuteRate >> temp 2>&1
+java -jar cmdline-jmxclient.jar -:- 0.0.0.0:9999 kafka.network:name=LocalTimeMs,request=FetchConsumer,type=RequestMetrics 95thPercentile >> temp 2>&1
+java -jar cmdline-jmxclient.jar -:- 0.0.0.0:9999 kafka.network:name=RemoteTimeMs,request=FetchConsumer,type=RequestMetrics 95thPercentile >> temp 2>&1
+java -jar cmdline-jmxclient.jar -:- 0.0.0.0:9999 kafka.network:name=TotalTimeMs,request=FetchConsumer,type=RequestMetrics 95thPercentile >> temp 2>&1
+
+java -jar cmdline-jmxclient.jar -:- 0.0.0.0:9999 kafka.server:name=MessagesInPerSec,type=BrokerTopicMetrics OneMinuteRate >> temp 2>&1
+~~~
