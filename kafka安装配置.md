@@ -132,6 +132,8 @@
 
 ## kafka运行指标
 ~~~
+java -jar cmdline-jmxclient.jar -:- 0.0.0.0:9999 1>check_metrics 2>&1 查看当前kafka版本支持哪些监控指标
+
 java -jar cmdline-jmxclient.jar -:- 0.0.0.0:9999 kafka.network:name=RequestQueueSize,type=RequestChannel Value >> temp 2>&1
 
 java -jar cmdline-jmxclient.jar -:- 0.0.0.0:9999 kafka.server:name=TotalProduceRequestsPerSec,type=BrokerTopicMetrics OneMinuteRate >> temp 2>&1
