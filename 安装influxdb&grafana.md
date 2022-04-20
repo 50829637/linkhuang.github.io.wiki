@@ -4,6 +4,24 @@
 * b、systemctl enable influxdb
 * c、systemctl start influxdb`
 
+#下载二进制文件: wget https://dl.influxdata.com/influxdb/releases/influxdb2-2.2.0-linux-amd64.tar.gz
+#安装：
+* a、tar zxvf influxdb2-2.2.0-linux-amd64.tar.gz
+* b、ln -s /data/xxx/soft/influxdb2-2.2.0-linux-amd64 /data/xxxx/soft/influxdb
+* c、cd /data/xxxx/soft/influxdb
+* d、vi config.json
+```
+{
+  "query-concurrency": 20,
+  "query-queue-size": 15,
+  "session-length": 120,
+  "http-bind-address":":8086",
+  "log-level":"info",
+  "engine-path":"/data/xxxx/soft/influxdb/data" 
+}
+```
+*e、启动：nohup /data/linkhuang/soft/influxdb/influxd --reporting-disabled > null 2>&1 &
+
 # 修改配置：vi /etc/influxdb/influxdb.conf
 # 启动：/usr/bin/influxd run
 # 客户端连接
