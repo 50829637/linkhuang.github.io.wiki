@@ -47,7 +47,7 @@ ENTRYPOINT ["nginx","-g","daemon off;"]`
 * 安装docker-compose: yum install docker-compose
 
 # 5.2 操作指令 
-`tar zxvf harbor-offline-installer-v2.4.3.tgz 
+tar zxvf harbor-offline-installer-v2.4.3.tgz 
 cp harbor.yml.tmpl harbor.yml 
 vi harbor.yml 
 将 hostname 修改成 域名或IP地址，切记不能是 localhost 或 127.0.0.1 
@@ -55,7 +55,7 @@ vi harbor.yml
 ./prepare 
 ./install.sh
 docker-compose up -d  启动相关组件
-http://ip  访问harbor`
+http://ip  访问harbor
 
 # 5.3 上传镜像到harbor
 * 修改 /etc/docker/daemon.json, 加入: "insecure-registries":["14.13.39.244"]，使得docker访问它时走80端口
