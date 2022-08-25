@@ -11,7 +11,7 @@
 # 3、访问加速，默认情况下，所有docker镜像都是从hub.docker.com下载，国外访问较慢
 * vi /etc/docker/daemon.json
 * `
-{"insecure-registries":["140.143.39.244"],"registry-mirrors":["https://b9pmyelo.mirror.aliyuncs.com"]}
+{"insecure-registries":["14.13.39.244"],"registry-mirrors":["https://b9pmyelo.mirror.aliyuncs.com"]}
 `
 * systemctl restart docker
 
@@ -51,10 +51,14 @@ ENTRYPOINT ["nginx","-g","daemon off;"]`
 cp harbor.yml.tmpl harbor.yml \
 vi harbor.yml \
 将 hostname 修改成 域名或IP地址，切记不能是 localhost 或 127.0.0.1 \
-注释掉：https相关的章节部分 \
+注释掉：https相关的章节部分，修改超级用户密码 \
 ./prepare \
 ./install.sh
-
+docker-compose up -d  启动相关组件
+http://ip  访问harbor
 `
 
-# 5.3 
+# 5.3 上传镜像到harbor
+* 修改 /etc/docker/daemon.json, 加入: "insecure-registries":["14.13.39.244"]，使得docker访问它时走80端口
+* docker login    输入: admin 密码：前面修改的密码
+* docker tar nginx:v5 14.13.39.244/library/nginx:v5
