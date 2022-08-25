@@ -45,7 +45,7 @@ ENTRYPOINT ["nginx","-g","daemon off;"]`
 * harbor 下载地址: https://github.com/goharbor/harbor
 * https://github.com/goharbor/harbor/releases/download/v2.4.3/harbor-offline-installer-v2.4.3.tgz
 * 安装docker-compose: yum install docker-compose
-* 操作指令 
+# 操作指令 
 `
 tar zxvf harbor-offline-installer-v2.4.3.tgz \
 cp harbor.yml.tmpl harbor.yml \
