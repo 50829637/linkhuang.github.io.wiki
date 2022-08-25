@@ -46,10 +46,8 @@ ENTRYPOINT ["nginx","-g","daemon off;"]`
 * https://github.com/goharbor/harbor/releases/download/v2.4.3/harbor-offline-installer-v2.4.3.tgz
 * 安装docker-compose: yum install docker-compose
 # 操作指令 
-`
-tar zxvf harbor-offline-installer-v2.4.3.tgz \
+`tar zxvf harbor-offline-installer-v2.4.3.tgz \
 cp harbor.yml.tmpl harbor.yml \
 vi harbor.yml \
 将 hostname 修改成 域名或IP地址，切记不能是 localhost 或 127.0.0.1 \
-注释掉：https相关的章节部分 \
-`
+注释掉：https相关的章节部分 `
