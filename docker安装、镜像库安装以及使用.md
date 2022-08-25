@@ -16,7 +16,8 @@
 * systemctl restart docker
 
 # 4、制作镜像 -- dockfile模式
-`FROM    centos:7 \
+```
+FROM    centos:7 \
 MAINTAINER xxx \
 LABEL version="1.0" \
 COPY nginx-1.23.1.tar.gz /tmp \
@@ -38,7 +39,8 @@ ENV PATH /usr/local/nginx/sbin:$PATH \
 EXPOSE 80 \
 WORKDIR /home \
 
-ENTRYPOINT ["nginx","-g","daemon off;"]`
+ENTRYPOINT ["nginx","-g","daemon off;"]
+```
 * docker build -t nginx:v5 -f ./nginx.dockfile .
 
 # 5.1 搭建 harbor，镜像仓库管理工具
@@ -47,16 +49,19 @@ ENTRYPOINT ["nginx","-g","daemon off;"]`
 * 安装docker-compose: yum install docker-compose
 
 # 5.2 操作指令 
-tar zxvf harbor-offline-installer-v2.4.3.tgz 
+```shell
+tar zxvf harbor-offline-installer-v2.4.3.tgz
 cp harbor.yml.tmpl harbor.yml 
 vi harbor.yml 
+
 将 hostname 修改成 域名或IP地址，切记不能是 localhost 或 127.0.0.1 
 注释掉：https相关的章节部分，修改超级用户密码 
+
 ./prepare 
 ./install.sh
 docker-compose up -d  启动相关组件
 http://ip  访问harbor
-
+```
 # 5.3 上传镜像到harbor
 * 修改 /etc/docker/daemon.json, 加入: "insecure-registries":["14.13.39.244"]，使得docker访问它时走80端口
 * docker login    输入: admin 密码：前面修改的密码
