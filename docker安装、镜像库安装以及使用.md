@@ -15,4 +15,27 @@
 `
 * systemctl restart docker
 
-# 4、
+# 4、制作镜像 -- dockfile模式
+`FROM    centos:7
+MAINTAINER linkhuang
+LABEL version="1.0"
+COPY nginx-1.23.1.tar.gz /tmp
+
+RUN yum install gcc-c++ -y && \
+                yum install -y pcre pcre-devel -y && \
+                yum install -y zlib zlib-devel -y && \
+                yum install -y openssl openssl-devel -y && \
+                mkdir /usr/local/nginx
+
+RUN cd /tmp && \
+          tar zxvf ./nginx-1.23.1.tar.gz && \
+          cd /tmp/nginx-1.23.1 && \
+          ./configure --prefix=/usr/local/nginx && \
+          make && \
+          make install
+
+ENV PATH /usr/local/nginx/sbin:$PATH
+EXPOSE 80
+WORKDIR /home
+
+ENTRYPOINT ["nginx","-g","daemon off;"]`
