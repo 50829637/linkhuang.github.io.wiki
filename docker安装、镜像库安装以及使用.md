@@ -16,8 +16,7 @@
 * systemctl restart docker
 
 # 4、制作镜像 -- dockfile模式
-`
-FROM    centos:7
+`FROM    centos:7 \
 MAINTAINER linkhuang
 LABEL version="1.0"
 COPY nginx-1.23.1.tar.gz /tmp
