@@ -39,3 +39,16 @@ EXPOSE 80 \
 WORKDIR /home \
 
 ENTRYPOINT ["nginx","-g","daemon off;"]`
+* docker build -t nginx:v5 -f ./nginx.dockfile .
+
+# 搭建 harbor，镜像仓库管理工具
+* harbor 下载地址: https://github.com/goharbor/harbor
+* https://github.com/goharbor/harbor/releases/download/v2.4.3/harbor-offline-installer-v2.4.3.tgz
+* 安装docker-compose: yum install docker-compose
+*`
+tar zxvf harbor-offline-installer-v2.4.3.tgz \
+cp harbor.yml.tmpl harbor.yml \
+vi harbor.yml \
+将 hostname 修改成 域名或IP地址，切记不能是 localhost 或 127.0.0.1 \
+注释掉：https相关的章节部分 \
+`
