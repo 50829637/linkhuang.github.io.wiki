@@ -47,12 +47,12 @@ ENTRYPOINT ["nginx","-g","daemon off;"]`
 * 安装docker-compose: yum install docker-compose
 
 # 5.2 操作指令 
-` tar zxvf harbor-offline-installer-v2.4.3.tgz \
-cp harbor.yml.tmpl harbor.yml \
-vi harbor.yml \
-将 hostname 修改成 域名或IP地址，切记不能是 localhost 或 127.0.0.1 \
-注释掉：https相关的章节部分，修改超级用户密码 \
-./prepare \
+` tar zxvf harbor-offline-installer-v2.4.3.tgz 
+cp harbor.yml.tmpl harbor.yml 
+vi harbor.yml 
+将 hostname 修改成 域名或IP地址，切记不能是 localhost 或 127.0.0.1 
+注释掉：https相关的章节部分，修改超级用户密码 
+./prepare 
 ./install.sh
 docker-compose up -d  启动相关组件
 http://ip  访问harbor
