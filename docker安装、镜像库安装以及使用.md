@@ -13,3 +13,6 @@
 * `
 {"insecure-registries":["140.143.39.244"],"registry-mirrors":["https://b9pmyelo.mirror.aliyuncs.com"]}
 `
+* systemctl restart docker
+
+# 4、
