@@ -55,7 +55,7 @@ cp harbor.yml.tmpl harbor.yml
 vi harbor.yml 
 
 将 hostname 修改成 域名或IP地址，切记不能是 localhost 或 127.0.0.1 
-注释掉：https相关的章节部分，修改超级用户密码 
+注释掉：https相关的章节部分，修改超级用户密码 harbor_admin_password
 
 ./prepare 
 ./install.sh
