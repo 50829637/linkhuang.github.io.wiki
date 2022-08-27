@@ -2,7 +2,7 @@
 * yum remove docker docker-client docker-client-latest docker-common docker-latest docker-latest-logrotate docker-logrotate docker-engine
 * yum install -y yum-utils
 * yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
-* yum install docker-ce docker-ce-cli containerd.io
+* yum install docker-ce docker-ce-cli containerd.io -y
 
 # 2、验证
 * docker info  //查看docker本身的信息
@@ -17,10 +17,12 @@
 
 # 4、制作镜像 -- dockfile模式
 ```
-FROM    centos:7 \
-MAINTAINER xxx \
-LABEL version="1.0" \
-COPY nginx-1.23.1.tar.gz /tmp \
+wget http://nginx.org/download/nginx-1.23.1.tar.gz
+
+FROM    centos:7 
+MAINTAINER xxx 
+LABEL version="1.0" 
+COPY nginx-1.23.1.tar.gz /tmp 
 
 RUN yum install gcc-c++ -y && \
                 yum install -y pcre pcre-devel -y && \
@@ -35,9 +37,9 @@ RUN cd /tmp && \
           make && \
           make install
 
-ENV PATH /usr/local/nginx/sbin:$PATH \
-EXPOSE 80 \
-WORKDIR /home \
+ENV PATH /usr/local/nginx/sbin:$PATH 
+EXPOSE 80 
+WORKDIR /home 
 
 ENTRYPOINT ["nginx","-g","daemon off;"]
 ```
@@ -47,6 +49,7 @@ ENTRYPOINT ["nginx","-g","daemon off;"]
 * harbor 下载地址: https://github.com/goharbor/harbor
 * https://github.com/goharbor/harbor/releases/download/v2.4.3/harbor-offline-installer-v2.4.3.tgz
 * 安装docker-compose: yum install docker-compose
+* 下载 docker-compose : https://github.com/docker/compose/releases/download/v2.10.2/docker-compose-linux-x86_64
 
 # 5.2 操作指令 
 ```shell
