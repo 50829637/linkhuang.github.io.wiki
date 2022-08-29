@@ -3,6 +3,7 @@
 * yum install -y yum-utils
 * yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
 * yum install docker-ce docker-ce-cli containerd.io -y
+* systemctl start docker
 
 # 2、验证
 * docker info  //查看docker本身的信息
