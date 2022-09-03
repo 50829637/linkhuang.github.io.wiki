@@ -31,7 +31,7 @@ git push origin master
 
 # 免密提交代码配置：
 ```
-其它机器: root帐户
+#其它机器: root帐户
 mkdir test2
 cd test2
 ssh-keygen
@@ -53,4 +53,20 @@ chmod 600 .ssh/authorized_keys
 #测试能否免密下载: 其他机器
 root 帐户
 git clone git@192.168.0.115:/home/git/repos/app.git
+```
+
+# 安装jenkins
+```
+# 1、安装JDK11
+wget https://d6.injdk.cn/openjdk/openjdk/11/openjdk-11+28_linux-x64_bin.tar.gz
+tar zxvf ./openjdk-11+28_linux-x64_bin.tar.gz 
+ln -s /home/jdk-11 /home/jdk
+
+vi /etc/profile
+# 加入以下内容
+export JAVA_HOME=/home/jdk
+export CLASSPATH=$CLASSPATH:$JAVA_HOME/lib/tools.jar:$JAVA_HOME/lib/dt.jar:.
+export PATH=$JAVA_HOME/bin:$PATH
+
+
 ```
