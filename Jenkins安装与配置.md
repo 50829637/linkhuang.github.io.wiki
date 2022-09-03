@@ -55,7 +55,7 @@ root 帐户
 git clone git@192.168.0.115:/home/git/repos/app.git
 ```
 
-# 安装jenkins
+# 安装jenkins (192.168.0.115)
 ```
 # 1、安装JDK11
 wget https://d6.injdk.cn/openjdk/openjdk/11/openjdk-11+28_linux-x64_bin.tar.gz
@@ -104,12 +104,6 @@ java -DJENKINS_HOME=/home/jenkins -jar /usr/share/java/jenkins.war --webroot=/va
 ```
 ```
 # jenkins仍旧会有请求访问 updates.jenkins.io ，导致下载慢或无法访问，而国内相关镜像是存在的，需要在 jenkins服务器上，将所有发updates.jenkins-ci.org、updates.jenkins.io的请求，转发至127.0.0.1，本机安装nginx反向代理，将"/download/plugins"类型的请求，转发到 清华镜像网站，或腾讯的网站
-       location /download/plugins
-        {
-                proxy_set_header Host mirrors.tuna.tsinghua.edu.cn;
-                rewrite ^/download/plugins/(.*)$ /jenkins/plugin/$1 break;
-                proxy_pass http://mirrors.tuna.tsinghua.edu.cn;
-        }
 
 # vi /etc/hosts，追加一行：
 127.0.0.1 updates.jenkins-ci.org、updates.jenkins.io
@@ -124,4 +118,21 @@ java -DJENKINS_HOME=/home/jenkins -jar /usr/share/java/jenkins.war --webroot=/va
 7、./configure --prefix=/home/nginx
 8、make & make install
 
+# 配置nginx 反向代理，将本地请求转发至 清华源
+location /download/plugins
+{
+	proxy_set_header Host mirrors.tuna.tsinghua.edu.cn;
+	rewrite ^/download/plugins/(.*)$ /jenkins/plugin/$1 break;
+	proxy_pass http://mirrors.tuna.tsinghua.edu.cn;
+}
+```
+
+```
+# 启动 jenkins
+java -DJENKINS_HOME=/home/jenkins -jar /usr/share/java/jenkins.war --webroot=/var/cache/jenkins/war --httpPort=8080 --logfile=/var/log/jenkins/jenkins.log 
+
+# 配置 jenkins
+http://192.168.0.115:8080 
+# 查看密码: cat /var/lib/jenkins/secrets/initialAdminPassword
+# 按提示进行就好
 ```
