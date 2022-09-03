@@ -75,7 +75,7 @@ source /etc/profile
 # 下载 yum 的jenkins的安装源
 wget -O /etc/yum.repos.d/jenkins.repo https://pkg.jenkins.io/redhat-stable/jenkins.repo
 rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io.key
-yum install fontconfig
+yum install fontconfig -y
 yum install jenkins -y
 rpm -ql jenkins
 
