@@ -1,5 +1,6 @@
-# 1、安装git:
+# 安装git - git服务器(192.168.0.115)
 ```
+root帐户
 cat /etc/redhat-release
 yum install git -y 
 useradd git
@@ -10,4 +11,45 @@ mkdir repos/app.git
 cd repos/app.git
 git --bare init
 ls -a
+```
+# 安装git - git客户端机器(192.168.0.27)
+```
+root 帐户
+yum install git -y 
+mkdir test
+cd test
+git clone git@192.168.0.115:/home/git/repos/app.git
+cd app
+echo "<h1>hello</h1>" > index.htm
+git config --global user.name "link"
+git config --global user.email "link@qq.com"
+git add .
+git status
+git commit -t "one"
+git push origin master
+```
+
+# 免密提交代码配置：
+```
+其它机器: root帐户
+mkdir test2
+cd test2
+ssh-keygen
+cat ~/.ssh/id_rsa.pub #复制公钥内容
+```
+```
+#git server机器：git帐户
+su - root
+more /etc/ssh/sshd_config  #找到公钥存放文件 -->  AuthorizedKeysFile  .ssh/authorized_keys
+
+su - git 
+mkdir .ssh
+chmod 700 .ssh/
+vi .ssh/authorized_keys  #贴入公钥
+chmod 600 .ssh/authorized_keys 
+```
+```
+#测试能否免密下载: 其他机器
+root 帐户
+git clone git@192.168.0.115:/home/git/repos/app.git
 ```
