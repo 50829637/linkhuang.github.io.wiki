@@ -121,6 +121,8 @@ cat /var/lib/jenkins/secrets/initialAdminPassword
 8、make & make install
 
 # 配置nginx 反向代理，将本地请求转发至 清华源
+1、cd /home/nginx/conf
+2、vi nginx.conf
 location /download/plugins
 {
 	proxy_set_header Host mirrors.tuna.tsinghua.edu.cn;
