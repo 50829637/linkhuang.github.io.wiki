@@ -78,7 +78,7 @@ rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io.key
 yum install jenkins -y
 rpm -ql jenkins
 
-# 3、查看登录密码: http://ip:8080
+# 3、查看登录密码，在 http://ip:8080 的时侯使用
 cat /var/lib/jenkins/secrets/initialAdminPassword
 
 # 4、启动jenkins:
@@ -86,6 +86,7 @@ java -DJENKINS_HOME=/home/jenkins -jar /usr/share/java/jenkins.war --webroot=/va
 
 # 待程序启动后，java会将war包，解压到/home/jenkins，按ctrl+c，需要修改二个文件：
 ```
+```
 # vi /home/jenkins/hudson.model.UpdateCenter.xml
 # 将原来的 http://updates.jenkins.io/update-center.json 改成：https://mirrors.cloud.tencent.com/jenkins/updates/update-center.json
 <?xml version='1.1' encoding='UTF-8'?>
@@ -97,13 +98,7 @@ java -DJENKINS_HOME=/home/jenkins -jar /usr/share/java/jenkins.war --webroot=/va
 </sites>
 ```
 ```
-# vi /home/jenkins/hudson.model.UpdateCenter.xml
-# 将原来的 http://updates.jenkins.io/update-center.json 改成：https://mirrors.cloud.tencent.com/jenkins/updates/update-center.json
-<?xml version='1.1' encoding='UTF-8'?>
-<sites>
-  <site>
-    <id>default</id>
-    <url>https://mirrors.cloud.tencent.com/jenkins/updates/update-center.json</url>
-  </site>
-</sites>
+# vi /home/jenkins/updates/default.json
+# 将文件内容： updates.jenkins.io/download 全部 修改为 : mirrors.cloud.tencent.com/jenkins
+:%s/updates.jenkins.io\/download/mirrors.cloud.tencent.com\/jenkins/g
 ```
