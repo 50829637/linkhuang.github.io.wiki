@@ -35,10 +35,11 @@ git push origin master
 mkdir test2
 cd test2
 ssh-keygen
-cat ~/.ssh/id_rsa.pub #复制公钥内容
+cat ~/.ssh/id_rsa.pub 
+ssh-copy-id -i ~/.ssh/id_rsa.pub git@192.168.0.115  #复制公钥内容
 ```
 ```
-#git server机器：git帐户
+#git server机器：git帐户(**采用ssh-copy-id不需要参步骤，了解就好**)
 su - root
 more /etc/ssh/sshd_config  #找到公钥存放文件 -->  AuthorizedKeysFile  .ssh/authorized_keys
 
