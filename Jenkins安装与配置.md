@@ -108,7 +108,7 @@ cat /var/lib/jenkins/secrets/initialAdminPassword
 # jenkins仍旧会有请求访问 updates.jenkins.io ，导致下载慢或无法访问，而国内相关镜像是存在的，需要在 jenkins服务器上，将所有发updates.jenkins-ci.org、updates.jenkins.io的请求，转发至127.0.0.1，本机安装nginx反向代理，将"/download/plugins"类型的请求，转发到 清华镜像网站，或腾讯的网站
 
 # vi /etc/hosts，追加一行：
-127.0.0.1 updates.jenkins-ci.org、updates.jenkins.io
+127.0.0.1 updates.jenkins-ci.org updates.jenkins.io
 
 # 本机安装nginx
 1、yum install gcc-c++ -y && yum install -y pcre pcre-devel -y && yum install -y zlib zlib-devel -y 
