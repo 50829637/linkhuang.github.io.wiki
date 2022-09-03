@@ -79,11 +79,12 @@ yum install fontconfig -y
 yum install jenkins -y
 rpm -ql jenkins
 
-# 3、查看登录密码，在 http://ip:8080 的时侯使用
+# 3、启动jenkins:
+java -DJENKINS_HOME=/home/jenkins -jar /usr/share/java/jenkins.war --webroot=/var/cache/jenkins/war --httpPort=8080 --logfile=/var/log/jenkins/jenkins.log 
+
+# 4、查看登录密码，在 http://ip:8080 的时侯使用
 cat /var/lib/jenkins/secrets/initialAdminPassword
 
-# 4、启动jenkins:
-java -DJENKINS_HOME=/home/jenkins -jar /usr/share/java/jenkins.war --webroot=/var/cache/jenkins/war --httpPort=8080 --logfile=/var/log/jenkins/jenkins.log 
 
 # 待程序启动后，java会将war包，解压到/home/jenkins，按ctrl+c，需要修改二个文件：
 ```
