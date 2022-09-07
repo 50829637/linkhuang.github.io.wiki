@@ -90,19 +90,20 @@ cat /var/lib/jenkins/secrets/initialAdminPassword
 ```
 ```
 # vi /home/jenkins/hudson.model.UpdateCenter.xml
-# 将原来的 http://updates.jenkins.io/update-center.json 改成：https://mirrors.cloud.tencent.com/jenkins/updates/update-center.json
+# 将原来的 http://updates.jenkins.io/update-center.json 改成：https://mirrors.tuna.tsinghua.edu.cn/jenkins/updates/update-center.json
 <?xml version='1.1' encoding='UTF-8'?>
 <sites>
   <site>
     <id>default</id>
-    <url>https://mirrors.cloud.tencent.com/jenkins/updates/update-center.json</url>
+    <url>https://mirrors.tuna.tsinghua.edu.cn/jenkins/updates/update-center.json</url>
   </site>
 </sites>
 ```
 ```
 # vi /home/jenkins/updates/default.json
-# 将文件内容： updates.jenkins.io/download 全部 修改为 : mirrors.cloud.tencent.com/jenkins
-:%s/updates.jenkins.io\/download/mirrors.cloud.tencent.com\/jenkins/g
+# 将文件内容： www.google.com 修改为： www.baidu.com
+# 将文件内容： updates.jenkins.io/download 全部 修改为 : mirrors.tuna.tsinghua.edu.cn/jenkins
+:%s/updates.jenkins.io\/download/mirrors.tuna.tsinghua.edu.cn\/jenkins/g
 ```
 ```
 # jenkins仍旧会有请求访问 updates.jenkins.io ，导致下载慢或无法访问，而国内相关镜像是存在的，需要在 jenkins服务器上，将所有发updates.jenkins-ci.org、updates.jenkins.io的请求，转发至127.0.0.1，本机安装nginx反向代理，将"/download/plugins"类型的请求，转发到 清华镜像网站，或腾讯的网站
