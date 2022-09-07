@@ -143,3 +143,9 @@ http://192.168.0.115:8080
 # 查看密码: cat /var/lib/jenkins/secrets/initialAdminPassword
 # 按提示进行就好
 ```
+
+```
+# 界面汉化
+1、进入插件界面，选择：Localization: Chinese (Simplified) 
+2、安装完成后，重启jenkins: http://ip:port/restart
+```
