@@ -149,3 +149,7 @@ http://192.168.0.115:8080
 1、进入插件界面，选择：Localization: Chinese (Simplified) 
 2、安装完成后，重启jenkins: http://ip:port/restart
 ```
+
+```
+# 当使用master - slave 模式时，在master上可以编译，而在slave上不能编译时，大概率是slave机器无法免密登录到git server，需要将slave机器的root帐户公钥放到 git server机器的 authorized_keys，操作过程如第一步。
+```
