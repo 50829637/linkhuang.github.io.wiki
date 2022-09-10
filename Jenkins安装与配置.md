@@ -104,6 +104,7 @@ cat /var/lib/jenkins/secrets/initialAdminPassword
 # 将文件内容： www.google.com 修改为： www.baidu.com
 # 将文件内容： updates.jenkins.io/download 全部 修改为 : mirrors.tuna.tsinghua.edu.cn/jenkins
 :%s/updates.jenkins.io\/download/mirrors.tuna.tsinghua.edu.cn\/jenkins/g
+# 注意，jenkins在运作过程似乎会覆盖这个替换，当发现不能下载插件时，需要重新替换，再重启下
 ```
 ```
 # jenkins仍旧会有请求访问 updates.jenkins.io ，导致下载慢或无法访问，而国内相关镜像是存在的，需要在 jenkins服务器上，将所有发updates.jenkins-ci.org、updates.jenkins.io的请求，转发至127.0.0.1，本机安装nginx反向代理，将"/download/plugins"类型的请求，转发到 清华镜像网站，或腾讯的网站
