@@ -23,6 +23,7 @@
   go mod app init
   go mod tidy
   go build app.go   #此处会生成 app 执行程序
+  # go mod tidy时，若是报：$GOPATH/go.mod exists but should not，则说明GOPATH路径与 app路径有重叠，导致不兼容，可以换一下GOPATH 或 项目路径
 ```
 # app.go 内容如下：
 ```
