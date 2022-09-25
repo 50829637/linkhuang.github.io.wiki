@@ -175,7 +175,7 @@ echo "begin make docker's image"
 docker build -t app:${BUILD_NUMBER} -f ./app.dockerfile . 
 
 echo "app:${BUILD_NUMBER} build finished, pushing harbor"
-docker login -u admin -p Amwbbiq197715 192.168.0.115
+docker login -u admin -p xxxx(密码)  192.168.0.115
 docker tag app:30 192.168.0.115/library/app:${BUILD_NUMBER}
 docker push 192.168.0.115/library/app:${BUILD_NUMBER}
 
