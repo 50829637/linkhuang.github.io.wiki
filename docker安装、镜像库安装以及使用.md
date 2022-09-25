@@ -69,5 +69,6 @@ http://ip  访问harbor
 # 5.3 上传镜像到harbor
 * 修改 /etc/docker/daemon.json, 加入: "insecure-registries":["14.13.39.244"]，使得docker访问它时走80端口
 * docker login 14.13.39.244   输入: admin 密码：前面修改的密码
+* 或者 docker login -u admin -p xxxx 14.13.39.244
 * docker tar nginx:v5 14.13.39.244/library/nginx:v5
 * docker push 14.13.39.244/library/nginx:v5
