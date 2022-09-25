@@ -181,3 +181,62 @@ docker push 192.168.0.115/library/app:${BUILD_NUMBER}
 
 echo "app:${BUILD_NUMBER} push harbor -> succed."
 ```
+```
+# app.dockerfile
+FROM    centos:7 
+MAINTAINER link 
+LABEL version="1.0" 
+COPY app /usr/local/bin
+
+ENV PATH /usr/local/bin:$PATH 
+EXPOSE 8090
+WORKDIR /home
+
+ENTRYPOINT ["app"]
+CMD ["8090"]
+```
+```
+# app.go 示例代码
+package main
+
+import (
+	"fmt"
+	"net/http"
+	"os"
+	"time"
+)
+
+type HttpServer struct {
+}
+func (svr * HttpServer)ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	w.Write([]byte("hello world"))
+	fmt.Printf("server be called.\n")
+	return
+}
+
+func main() {
+	if len(os.Args) < 2 {
+		fmt.Printf("please run: %s ip:port", os.Args[0])
+		return
+	}
+	listenAddr := os.Args[1]
+
+	httpSvr := &http.Server{
+		Addr: listenAddr,
+		ReadTimeout: time.Duration(10) * time.Second,
+		WriteTimeout: time.Duration(10) * time.Second,
+		MaxHeaderBytes: int(10240000),
+	}
+	http.Handle("/", &HttpServer{})
+
+	//mLog.Fatal(server.server.ListenAndServeTLS("cert.pem", "key.pem"))
+	err := httpSvr.ListenAndServe()
+	if err != nil {
+		fmt.Printf("ListenAndServe failed, errmsg:[%s].\n", err.Error())
+		return
+	}
+
+	fmt.Printf("http server exited.\n")
+	return
+}
+```
