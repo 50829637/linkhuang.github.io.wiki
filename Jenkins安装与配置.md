@@ -155,3 +155,29 @@ http://192.168.0.115:8080
 # 当使用master - slave 模式时，在master上可以编译，而在slave上不能编译时，大概率是slave机器无法免密登录到git server，需要将slave机器的root帐户公钥放到 git server机器的 authorized_keys，操作过程如第一步。
 # 使用 master - slave模式时，需要安装 ssh build agent插件。
 ```
+
+```
+# 一个简单构建、打包成docker、发布到harbor的脚本
+echo "hello world"
+echo ${branch}
+echo "hello 27"
+
+export  GOROOT=/home/go
+export  GOPATH=/home/build
+go env -w GOPROXY=https://goproxy.cn,direct
+
+cd src
+go mod tidy
+go build app.go
+echo "go build finished"
+
+echo "begin make docker's image"
+docker build -t app:${BUILD_NUMBER} -f ./app.dockerfile . 
+
+echo "app:${BUILD_NUMBER} build finished, pushing harbor"
+docker login -u admin -p Amwbbiq197715 192.168.0.115
+docker tag app:30 192.168.0.115/library/app:${BUILD_NUMBER}
+docker push 192.168.0.115/library/app:${BUILD_NUMBER}
+
+echo "app:${BUILD_NUMBER} push harbor -> succed."
+```
