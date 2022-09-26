@@ -17,10 +17,8 @@ hostnamectl set-hostname k8s-master  #192.168.0.181
 bash
 
 * 设置主机IP
-#在master添加hosts
 vi /etc/hosts
 192.168.0.181  k8s-master
 192.168.0.27   k8s-node1
 192.168.0.115  k8s-node2
-
 ```
