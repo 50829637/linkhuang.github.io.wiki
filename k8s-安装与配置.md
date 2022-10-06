@@ -21,4 +21,33 @@ vi /etc/hosts
 192.168.0.181  k8s-master
 192.168.0.27   k8s-node1
 192.168.0.115  k8s-node2
+
+* 将桥接的IPv4 流量传递到iptables 的链
+vi  /etc/sysctl.d/k8s.conf
+net.bridge.bridge-nf-call-ip6tables = 1
+net.bridge.bridge-nf-call-iptables = 1
+
+sysctl --system # 生效
+
+* 时间同步
+yum install ntpdate -y
+ntpdate time.windows.com
+```
+
+```
+*  安装docker
+wget https://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo -O
+/etc/yum.repos.d/docker-ce.repo
+yum -y install docker-ce
+systemctl enable docker && systemctl start docker
+
+* 配置镜像下载加速器
+vi /etc/docker/daemon.json 
+{
+"registry-mirrors": ["https://b9pmyelo.mirror.aliyuncs.com"]
+}
+
+systemctl restart docker
+docker info
+
 ```
