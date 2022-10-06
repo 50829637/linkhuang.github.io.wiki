@@ -62,4 +62,6 @@ repo_gpgcheck=0
 gpgkey=https://mirrors.aliyun.com/kubernetes/yum/doc/yum-key.gpg
 https://mirrors.aliyun.com/kubernetes/yum/doc/rpm-package-key.gpg
 
+yum install -y kubelet-1.20.0 kubeadm-1.20.0 kubectl-1.20.0
+systemctl enable kubelet
 ```
