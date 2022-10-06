@@ -64,3 +64,34 @@ gpgkey=https://mirrors.aliyun.com/kubernetes/yum/doc/yum-key.gpg #https://mirror
 yum install -y kubelet-1.20.0 kubeadm-1.20.0 kubectl-1.20.0
 systemctl enable kubelet
 ```
+```
+* 部署k8s master，仅在k8s-master上操作，编辑 kubeadm.conf文件
+vi kubeadm.conf
+
+apiVersion: kubeadm.k8s.io/v1beta2
+kind: ClusterConfiguration
+kubernetesVersion: v1.20.0
+imageRepository: registry.aliyuncs.com/google_containers
+networking:
+podSubnet: 10.244.0.0/16
+serviceSubnet: 10.96.0.0/12
+
+执行：kubeadm init --config kubeadm.conf --ignore-preflight-errors=all
+或
+
+kubeadm init \
+--apiserver-advertise-address=192.168.31.61 \
+--image-repository registry.aliyuncs.com/google_containers \
+--kubernetes-version v1.20.0 \
+--service-cidr=10.96.0.0/12 \
+--pod-network-cidr=10.244.0.0/16 \
+--ignore-preflight-errors=all
+
+• --apiserver-advertise-address 集群通告地址
+• --image-repository 由于默认拉取镜像地址k8s.gcr.io 国内无法访问，这里指定阿里云
+镜像仓库地址
+• --kubernetes-version K8s 版本，与上面安装的一致
+• --service-cidr 集群内部虚拟网络，Pod 统一访问入口
+• --pod-network-cidr Pod 网络，，与下面部署的CNI 网络组件yaml 中保持一致
+或者
+```
