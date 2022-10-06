@@ -33,11 +33,11 @@ sysctl --system # 生效
 yum install ntpdate -y
 ntpdate time.windows.com
 ```
-
+# 2、安装docker
 ```
-*  安装docker
 wget https://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo -O
 /etc/yum.repos.d/docker-ce.repo
+
 yum -y install docker-ce
 systemctl enable docker && systemctl start docker
 
@@ -50,7 +50,7 @@ vi /etc/docker/daemon.json
 systemctl restart docker
 docker info
 ```
-
+# 3、安装kubernetes
 ```
 vi /etc/yum.repos.d/kubernetes.repo
 [kubernetes]
