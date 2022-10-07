@@ -65,6 +65,15 @@ yum install -y kubelet-1.20.0 kubeadm-1.20.0 kubectl-1.20.0
 systemctl enable kubelet
 ```
 ```
+* kubenetes 需要依赖一些镜像，国内服务器很难直接下载到，容易出现拉取失败的情况，提前准备
+kubeadm config images pull --image-repository=registry.aliyuncs.com/google_containers  #从阿里云拉取镜像
+kubeadm config images list  #查看kubenetes需要的镜像名，会发现二者名字有点不一样，需要将从阿里拉回的镜像做一次重命名
+docker images  #对比一下，一个个换个名字
+
+![image](https://user-images.githubusercontent.com/47769851/194452634-b529ac03-6dfe-47fd-9f74-c3d3a9ddb588.png)
+
+```
+```
 * 部署k8s master，仅在k8s-master上操作，编辑 kubeadm.conf文件
 vi kubeadm.conf
 
