@@ -237,7 +237,7 @@ k8s-node2    NotReady   <none>                 35s   v1.20.0
 
 * 此时k8s集群仍旧没有安装到位，还需要安装CNI，即容器网络，较流行的：Calico
 ```
-# 部署CNI， Calico
+# 4、部署CNI， Calico
 ```
 # Calico 是一个纯三层的数据中心网络方案，是目前 Kubernetes 主流的网络方案
 * 下载 calico 
@@ -246,4 +246,5 @@ k8s-node2    NotReady   <none>                 35s   v1.20.0
 [root@k8s-master home]# vi ./calico.yaml    #CALICO_IPV4POOL_CIDR 与 --pod-network-cidr 指定的一致
 [root@k8s-master home]# kubectl apply -f calico.yaml
 [root@k8s-master home]# kubectl get pods -n kube-system
+
 ```
