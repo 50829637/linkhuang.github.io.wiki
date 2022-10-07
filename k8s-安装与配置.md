@@ -186,5 +186,41 @@ kubeadm init \
 • --kubernetes-version K8s 版本，与上面安装的一致
 • --service-cidr 集群内部虚拟网络，Pod 统一访问入口
 • --pod-network-cidr Pod 网络，，与下面部署的CNI 网络组件yaml 中保持一致
-或者
+
+记住kubeadm init 的输出，类似于这样，token是一次性的，一定要记住：
+[addons] Applied essential addon: kube-proxy
+
+Your Kubernetes control-plane has initialized successfully!
+
+To start using your cluster, you need to run the following as a regular user:
+
+  mkdir -p $HOME/.kube
+  sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+  sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+Alternatively, if you are the root user, you can run:
+
+  export KUBECONFIG=/etc/kubernetes/admin.conf
+
+You should now deploy a pod network to the cluster.
+Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
+  https://kubernetes.io/docs/concepts/cluster-administration/addons/
+
+Then you can join any number of worker nodes by running the following on each as root:
+
+kubeadm join 192.168.0.181:6443 --token mkcjzn.68lp0aobds8fw6y6 \
+    --discovery-token-ca-cert-hash sha256:62be7cd75f28a03a9fb0b39c69bedeb4f839e0f18cc4703fce9899124ad22759 
+```
+```
+* 设置admin.conf
+[root@k8s-master home]# mkdir -p $HOME/.kube
+[root@k8s-master home]# cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+[root@k8s-master home]# chown $(id -u):$(id -g) $HOME/.kube/config
+
+* 查看 集群状态
+[root@k8s-master home]# kubectl get nodes
+NAME         STATUS     ROLES                  AGE   VERSION
+k8s-master   NotReady   control-plane,master   29m   v1.20.0
+
+
 ```
