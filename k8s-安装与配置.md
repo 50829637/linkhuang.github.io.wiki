@@ -235,4 +235,15 @@ k8s-master   NotReady   control-plane,master   34m   v1.20.0
 k8s-node1    NotReady   <none>                 44s   v1.20.0
 k8s-node2    NotReady   <none>                 35s   v1.20.0
 
+* 此时k8s集群仍旧没有安装到位，还需要安装CNI，即容器网络，较流行的：Calico
+```
+# 部署CNI， Calico
+```
+# Calico 是一个纯三层的数据中心网络方案，是目前 Kubernetes 主流的网络方案
+* 下载 calico 
+[root@k8s-master home]# wget https://docs.projectcalico.org/manifests/calico.yaml
+*  修改 calico.yaml，定义 Pod 网络（CALICO_IPV4POOL_CIDR），与前面 kubeadm init 的 --pod-network-cidr 指定的一样
+[root@k8s-master home]# vi ./calico.yaml    #CALICO_IPV4POOL_CIDR 与 --pod-network-cidr 指定的一致
+[root@k8s-master home]# kubectl apply -f calico.yaml
+[root@k8s-master home]# kubectl get pods -n kube-system
 ```
