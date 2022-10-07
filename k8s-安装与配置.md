@@ -210,6 +210,8 @@ Then you can join any number of worker nodes by running the following on each as
 
 kubeadm join 192.168.0.181:6443 --token mkcjzn.68lp0aobds8fw6y6 \
     --discovery-token-ca-cert-hash sha256:62be7cd75f28a03a9fb0b39c69bedeb4f839e0f18cc4703fce9899124ad22759 
+# 此token 用于其它集群结点如(192.168.0.27、192.168.0.115)加入集群使用，有效时间为24小时，若是过期，则可以通过：
+[root@k8s-master home]# kubeadm token create --print-join-command #重新生成
 ```
 ```
 * 设置admin.conf
