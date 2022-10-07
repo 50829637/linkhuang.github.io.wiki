@@ -70,11 +70,70 @@ vi kubeadm.conf
 
 apiVersion: kubeadm.k8s.io/v1beta2
 kind: ClusterConfiguration
-kubernetesVersion: v1.20.0
-imageRepository: registry.aliyuncs.com/google_containers
+etcd:
+  # 新建单个etcd或者连接外部etcd集群
+  local:
+    imageRepository: "k8s.gcr.io"
+    imageTag: "3.2.24"
+    dataDir: "/var/lib/etcd"
+    extraArgs:
+      listen-client-urls: "http://192.168.0.181:2379"
+    serverCertSANs:
+    -  "ec2-10-100-0-1.compute-1.amazonaws.com"
+    peerCertSANs:
+    - "192.168.0.181"
+  # external:
+    # endpoints:
+    # - "10.100.0.1:2379"
+    # - "10.100.0.2:2379"
+    # caFile: "/etcd/kubernetes/pki/etcd/etcd-ca.crt"
+    # certFile: "/etcd/kubernetes/pki/etcd/etcd.crt"
+    # keyFile: "/etcd/kubernetes/pki/etcd/etcd.key"
 networking:
-podSubnet: 10.244.0.0/16
-serviceSubnet: 10.96.0.0/12
+  # 设置集群网络
+  serviceSubnet: "10.96.0.0/12"
+  podSubnet: "10.244.0.0/16"
+  dnsDomain: "cluster.local"
+#集群版本号
+kubernetesVersion: "v1.20.0"
+#masterip和端口，这里也可以设置域名或者VIP
+controlPlaneEndpoint: "192.168.0.181:6443"
+apiServer:
+  extraArgs:
+    authorization-mode: "Node,RBAC"
+  extraVolumes:
+  - name: "some-volume"
+    hostPath: "/etc/some-path"
+    mountPath: "/etc/some-pod-path"
+    readOnly: false
+    pathType: File
+  # certSANs:
+  # 设置证书，如果是多个master就把master的ip和主机名写入，还可以配置域名和VIP
+  # - "192.168.0.181"
+  # - "ec2-10-100-0-1.compute-1.amazonaws.com"
+  timeoutForControlPlane: 4m0s
+controllerManager:
+  extraArgs:
+    "node-cidr-mask-size": "20"
+  extraVolumes:
+  - name: "some-volume"
+    hostPath: "/etc/some-path"
+    mountPath: "/etc/some-pod-path"
+    readOnly: false
+    pathType: File
+scheduler:
+  extraArgs:
+    address: "192.168.0.181"
+  extraVolumes:
+  - name: "some-volume"
+    hostPath: "/etc/some-path"
+    mountPath: "/etc/some-pod-path"
+    readOnly: false
+    pathType: File
+# 指定证书存放路径
+certificatesDir: "/etc/kubernetes/pki"
+imageRepository: "k8s.gcr.io"
+
 
 执行：kubeadm init --config kubeadm.conf --ignore-preflight-errors=all
 或
