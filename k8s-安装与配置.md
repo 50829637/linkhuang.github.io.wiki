@@ -224,5 +224,7 @@ kubeadm join 192.168.0.181:6443 --token mkcjzn.68lp0aobds8fw6y6 \
 NAME         STATUS     ROLES                  AGE   VERSION
 k8s-master   NotReady   control-plane,master   29m   v1.20.0
 
-
+* 在其他结点运行 join加入进集群
+[root@k8s-master home]# kubeadm join 192.168.0.181:6443 --token mkcjzn.68lp0aobds8fw6y6 \
+    --discovery-token-ca-cert-hash sha256:62be7cd75f28a03a9fb0b39c69bedeb4f839e0f18cc4703fce9899124ad22759 
 ```
