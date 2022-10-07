@@ -70,8 +70,33 @@ kubeadm config images pull --image-repository=registry.aliyuncs.com/google_conta
 kubeadm config images list  #查看kubenetes需要的镜像名，会发现二者名字有点不一样，需要将从阿里拉回的镜像做一次重命名
 docker images  #对比一下，一个个换个名字
 
-![image](https://user-images.githubusercontent.com/47769851/194452634-b529ac03-6dfe-47fd-9f74-c3d3a9ddb588.png)
+[root@k8s-master home]# kubeadm config images list 
+I1007 10:15:57.925902  975813 version.go:251] remote version is much newer: v1.25.2; falling back to: stable-1.20
+k8s.gcr.io/kube-apiserver:v1.20.15
+k8s.gcr.io/kube-controller-manager:v1.20.15
+k8s.gcr.io/kube-scheduler:v1.20.15
+k8s.gcr.io/kube-proxy:v1.20.15
+k8s.gcr.io/pause:3.2
+k8s.gcr.io/etcd:3.4.13-0
+k8s.gcr.io/coredns:1.7.0
 
+[root@k8s-master home]# docker images
+registry.aliyuncs.com/google_containers/kube-apiserver            v1.20.15   323f6347f5e2   8 months ago    122MB
+registry.aliyuncs.com/google_containers/kube-controller-manager   v1.20.15   d6296d0e06d2   8 months ago    116MB
+registry.aliyuncs.com/google_containers/kube-scheduler            v1.20.15   9155e4deabb3   8 months ago    47.3MB
+registry.aliyuncs.com/google_containers/kube-proxy                v1.20.15   46e2cd1b2594   8 months ago    99.7MB
+registry.aliyuncs.com/google_containers/pause                     3.2        80d28bedfe5d   2 years ago     683kB
+registry.aliyuncs.com/google_containers/etcd                      3.4.13-0   0369cf4303ff   2 years ago     253MB
+registry.aliyuncs.com/google_containers/coredns                   1.7.0      bfe3a36ebd25   2 years ago     45.2MB
+
+重新打tag 
+[root@k8s-master home]# docker tag registry.aliyuncs.com/google_containers/kube-apiserver:v1.20.15  k8s.gcr.io/kube-apiserver:v1.20.15
+[root@k8s-master home]# docker tag registry.aliyuncs.com/google_containers/kube-controller-manager:v1.20.15  k8s.gcr.io/kube-controller-manager:v1.20.15
+[root@k8s-master home]# docker tag registry.aliyuncs.com/google_containers/kube-scheduler:v1.20.15  k8s.gcr.io/kube-scheduler:v1.20.15
+[root@k8s-master home]# docker tag registry.aliyuncs.com/google_containers/kube-proxy:v1.20.15  k8s.gcr.io/kube-proxy:v1.20.15
+[root@k8s-master home]# docker tag registry.aliyuncs.com/google_containers/pause:3.2  k8s.gcr.io/pause:3.2
+[root@k8s-master home]# docker tag registry.aliyuncs.com/google_containers/etcd:3.4.13-0  k8s.gcr.io/etcd:3.4.13-0
+[root@k8s-master home]# docker tag registry.aliyuncs.com/google_containers/coredns:1.7.0  k8s.gcr.io/coredns:1.7.0
 ```
 ```
 * 部署k8s master，仅在k8s-master上操作，编辑 kubeadm.conf文件
