@@ -247,5 +247,10 @@ k8s-node2    NotReady   <none>                 35s   v1.20.0
 [root@k8s-master home]# vi ./calico.yaml    #CALICO_IPV4POOL_CIDR 与 --pod-network-cidr 指定的一致，注意yaml文件格式需要对齐
 [root@k8s-master home]# kubectl apply -f calico.yaml
 [root@k8s-master home]# kubectl get pods -n kube-system
+```
+# 5、部署可视化 Dashboard
+```
+* 下载 
+[root@k8s-master home]# wget https://raw.githubusercontent.com/kubernetes/dashboard/v2.0.3/aio/deploy/recommended.yaml
 
 ```
