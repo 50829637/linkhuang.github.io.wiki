@@ -26,8 +26,12 @@ vi /etc/hosts
 vi  /etc/sysctl.d/k8s.conf
 net.bridge.bridge-nf-call-ip6tables = 1
 net.bridge.bridge-nf-call-iptables = 1
-
 sysctl --system # 生效
+
+modprobe  br_netfilter
+echo "net.bridge.bridge-nf-call-iptables=1" >> /etc/sysctl.conf
+echo "net.bridge.bridge-nf-call-ip6tables=1" >> /etc/sysctl.conf
+sysctl -p /etc/sysctl.conf
 
 * 时间同步
 yum install ntpdate -y
