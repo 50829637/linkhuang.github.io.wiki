@@ -33,6 +33,10 @@ echo "net.bridge.bridge-nf-call-iptables=1" >> /etc/sysctl.conf
 echo "net.bridge.bridge-nf-call-ip6tables=1" >> /etc/sysctl.conf
 sysctl -p /etc/sysctl.conf
 
+#查看是否配置成功
+sysctl -a > 1.txt
+vi 1.txt #查找bridge.bridge-nf-call-ip6tables
+
 * 时间同步
 yum install ntpdate -y
 ntpdate time.windows.com
