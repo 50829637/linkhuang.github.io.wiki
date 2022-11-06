@@ -53,7 +53,7 @@ systemctl enable docker && systemctl start docker
 vi /etc/docker/daemon.json 
 {
 "registry-mirrors": ["https://b9pmyelo.mirror.aliyuncs.com"],
-"exec-opts": ["native.cgroupdriver=systemd"]
+"exec-opts": ["native.cgroupdriver=systemd"]   # 为了防止 curl -sSL http://localhost:10248/healthz'failed 这类错误
 }
 
 systemctl restart docker
