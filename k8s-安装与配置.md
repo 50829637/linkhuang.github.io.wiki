@@ -52,7 +52,8 @@ systemctl enable docker && systemctl start docker
 * 配置镜像下载加速器
 vi /etc/docker/daemon.json 
 {
-"registry-mirrors": ["https://b9pmyelo.mirror.aliyuncs.com"]
+"registry-mirrors": ["https://b9pmyelo.mirror.aliyuncs.com"],
+"exec-opts": ["native.cgroupdriver=systemd"]
 }
 
 systemctl restart docker
