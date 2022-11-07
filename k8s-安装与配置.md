@@ -275,7 +275,34 @@ service/nginx        NodePort    10.104.75.121   <none>        80:31282/TCP   2m
 
 # 5、部署可视化 Dashboard
 ```
-* 下载 
-[root@k8s-master home]# wget https://raw.githubusercontent.com/kubernetes/dashboard/v2.0.3/aio/deploy/recommended.yaml
+* 下载 https://github.com/kubernetes/dashboard/blob/v2.6.0/aio/deploy/recommended.yaml
+[root@k8s-master home]# wget https://github.com/kubernetes/dashboard/blob/v2.6.0/aio/deploy/recommended.yaml
+* 默认 Dashboard 只能集群内部访问，修改 Service 为 NodePort 类型，暴露到外部：
+[root@k8s-master home]#  vi recommended.yaml
+...
+kind: Service
+apiVersion: v1
+metadata:
+ labels:
+ k8s-app: kubernetes-dashboard
+ name: kubernetes-dashboard
+ namespace: kubernetes-dashboard
+spec:
+ ports:
+ - port: 443
+ targetPort: 8443
+ nodePort: 30001
+ selector:
+ k8s-app: kubernetes-dashboard
+ type: NodePort
+...
+[root@k8s-master home]# kubectl apply -f recommended.yaml
+[root@k8s-master home]# kubectl get pods -n kubernetes-dashboard
 
+* 创建用户
+[root@k8s-master home]# kubectl create serviceaccount dashboard-admin -n kube-system 
+[root@k8s-master home]# kubectl create clusterrolebinding dashboard-admin --clusterrole=cluster-admin --serviceaccount=kube-system:dashboard-admin 
+[root@k8s-master home]#  kubectl describe secrets -n kube-system $(kubectl -n kube-system get secret | awk '/dashboard-admin/{print $1}')   #取token
+
+* 访问：https://114.116.13.150:30001/#/workloads?namespace=default，记得一定要使用 https://ip:port...
 ```
