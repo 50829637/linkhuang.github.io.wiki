@@ -302,7 +302,7 @@ spec:
 * 创建用户
 [root@k8s-master home]# kubectl create serviceaccount dashboard-admin -n kube-system 
 [root@k8s-master home]# kubectl create clusterrolebinding dashboard-admin --clusterrole=cluster-admin --serviceaccount=kube-system:dashboard-admin 
-[root@k8s-master home]#  kubectl describe secrets -n kube-system $(kubectl -n kube-system get secret | awk '/dashboard-admin/{print $1}')   #取token
+[root@k8s-master home]# kubectl describe secrets -n kube-system $(kubectl -n kube-system get secret | awk '/dashboard-admin/{print $1}')   #取token
 
-* 访问：https://114.116.13.150:30001/#/workloads?namespace=default，记得一定要使用 https://ip:port...
+* 访问：https://114.116.13.150:30001 记得一定要使用 https://ip:port...
 ```
