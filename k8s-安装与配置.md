@@ -261,7 +261,18 @@ k8s-node2    NotReady   <none>                 35s   v1.20.0
 [root@k8s-master home]# vi ./calico.yaml    #CALICO_IPV4POOL_CIDR 与 --pod-network-cidr 指定的一致，注意yaml文件格式需要对齐
 [root@k8s-master home]# kubectl apply -f calico.yaml
 [root@k8s-master home]# kubectl get pods -n kube-system
+
+# 创建一个nginx pod，跑跑看
+[root@k8s-master home]# kubectl create deployment nginx --image=nginx
+[root@k8s-master home]# kubectl expose deployment nginx --port=80 --type=NodePort
+[root@k8s-master home]# kubectl get pod,svc
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/kubernetes   ClusterIP   10.96.0.1       <none>        443/TCP        23h
+service/nginx        NodePort    10.104.75.121   <none>        80:31282/TCP   2m21s
+查看在node上开放的端口:31282
+在浏览器上访问：http://ip:31282, 一般云机器需要手工在云管理台上打开31282的端口；
 ```
+
 # 5、部署可视化 Dashboard
 ```
 * 下载 
