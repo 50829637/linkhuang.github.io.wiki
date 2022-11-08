@@ -70,7 +70,7 @@ gpgcheck=0
 repo_gpgcheck=0
 gpgkey=https://mirrors.aliyun.com/kubernetes/yum/doc/yum-key.gpg
 
-yum install -y kubelet-1.20.0 kubeadm-1.20.0 kubectl-1.20.0
+yum install -y kubelet-1.23.0 kubeadm-1.23.0 kubectl-1.23.0
 systemctl enable kubelet
 ```
 ```
@@ -90,19 +90,19 @@ k8s.gcr.io/etcd:3.4.13-0
 k8s.gcr.io/coredns:1.7.0
 
 [root@k8s-master home]# docker images
-registry.aliyuncs.com/google_containers/kube-apiserver            v1.20.15   323f6347f5e2   8 months ago    122MB
-registry.aliyuncs.com/google_containers/kube-controller-manager   v1.20.15   d6296d0e06d2   8 months ago    116MB
-registry.aliyuncs.com/google_containers/kube-scheduler            v1.20.15   9155e4deabb3   8 months ago    47.3MB
-registry.aliyuncs.com/google_containers/kube-proxy                v1.20.15   46e2cd1b2594   8 months ago    99.7MB
+registry.aliyuncs.com/google_containers/kube-apiserver            v1.23.0   323f6347f5e2   8 months ago    122MB
+registry.aliyuncs.com/google_containers/kube-controller-manager   v1.23.0   d6296d0e06d2   8 months ago    116MB
+registry.aliyuncs.com/google_containers/kube-scheduler            v1.23.0   9155e4deabb3   8 months ago    47.3MB
+registry.aliyuncs.com/google_containers/kube-proxy                v1.23.0   46e2cd1b2594   8 months ago    99.7MB
 registry.aliyuncs.com/google_containers/pause                     3.2        80d28bedfe5d   2 years ago     683kB
 registry.aliyuncs.com/google_containers/etcd                      3.4.13-0   0369cf4303ff   2 years ago     253MB
 registry.aliyuncs.com/google_containers/coredns                   1.7.0      bfe3a36ebd25   2 years ago     45.2MB
 
 重新打tag 
-[root@k8s-master home]# docker tag registry.aliyuncs.com/google_containers/kube-apiserver:v1.20.15  k8s.gcr.io/kube-apiserver:v1.20.15
-[root@k8s-master home]# docker tag registry.aliyuncs.com/google_containers/kube-controller-manager:v1.20.15  k8s.gcr.io/kube-controller-manager:v1.20.15
-[root@k8s-master home]# docker tag registry.aliyuncs.com/google_containers/kube-scheduler:v1.20.15  k8s.gcr.io/kube-scheduler:v1.20.15
-[root@k8s-master home]# docker tag registry.aliyuncs.com/google_containers/kube-proxy:v1.20.15  k8s.gcr.io/kube-proxy:v1.20.15
+[root@k8s-master home]# docker tag registry.aliyuncs.com/google_containers/kube-apiserver:v1.23.0  k8s.gcr.io/kube-apiserver:v1.20.15
+[root@k8s-master home]# docker tag registry.aliyuncs.com/google_containers/kube-controller-manager:v1.23.0  k8s.gcr.io/kube-controller-manager:v1.20.15
+[root@k8s-master home]# docker tag registry.aliyuncs.com/google_containers/kube-scheduler:v1.23.0  k8s.gcr.io/kube-scheduler:v1.20.15
+[root@k8s-master home]# docker tag registry.aliyuncs.com/google_containers/kube-proxy:v1.23.0  k8s.gcr.io/kube-proxy:v1.20.15
 [root@k8s-master home]# docker tag registry.aliyuncs.com/google_containers/pause:3.2  k8s.gcr.io/pause:3.2
 [root@k8s-master home]# docker tag registry.aliyuncs.com/google_containers/etcd:3.4.13-0  k8s.gcr.io/etcd:3.4.13-0
 [root@k8s-master home]# docker tag registry.aliyuncs.com/google_containers/coredns:1.7.0  k8s.gcr.io/coredns:1.7.0
