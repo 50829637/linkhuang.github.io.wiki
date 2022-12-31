@@ -83,7 +83,7 @@ rpm -ql jenkins
 java -DJENKINS_HOME=/home/jenkins -jar /usr/share/java/jenkins.war --webroot=/var/cache/jenkins/war --httpPort=8080 --logfile=/var/log/jenkins/jenkins.log 
 
 # 4、查看登录密码，在 http://ip:8080 的时侯使用
-cat /var/lib/jenkins/secrets/initialAdminPassword
+cat  /home/jenkins/secrets/initialAdminPassword
 
 
 # 待程序启动后，java会将war包，解压到/home/jenkins，按ctrl+c，需要修改二个文件：
@@ -141,7 +141,7 @@ java -DJENKINS_HOME=/home/jenkins -jar /usr/share/java/jenkins.war --webroot=/va
 
 # 配置 jenkins
 http://192.168.0.115:8080 
-# 查看密码: cat /var/lib/jenkins/secrets/initialAdminPassword
+# 查看密码: cat  /home/jenkins/secrets/initialAdminPassword
 # 按提示进行就好
 ```
 
